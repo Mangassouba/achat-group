@@ -1,0 +1,157 @@
+import { useMemo, useState } from "react";
+import { Plus, Pencil, Trash2 } from "lucide-react";
+import { useGetProductsQuery, useDeleteProductMutation } from "../../features/products/productsApiSlice.js";
+import { useGetCategoriesQuery } from "../../features/categories/categoriesApiSlice.js";
+import Pagination from "../../components/ui/Pagination.jsx";
+import SearchBar from "../../components/ui/SearchBar.jsx";
+import ProductFormModal from "./ProductFormModal.jsx";
+
+function ProductsList() {
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [categoryId, setCategoryId] = useState("");
+  const [sort, setSort] = useState("recent");
+
+  const queryParams = useMemo(
+    () => ({ page, limit: 10, search, categoryId, sort }),
+    [page, search, categoryId, sort]
+  );
+
+  const { data, isLoading, isFetching } = useGetProductsQuery(queryParams);
+  const { data: categoriesData } = useGetCategoriesQuery();
+  const [deleteProduct] = useDeleteProductMutation();
+
+  const [modalProduct, setModalProduct] = useState(undefined); // undefined = closed, null = create, object = edit
+
+  function handleSearchChange(value) {
+    setSearch(value);
+    setPage(1);
+  }
+
+  async function handleDelete(id) {
+    if (!confirm("Supprimer ce produit ?")) return;
+    await deleteProduct(id);
+  }
+
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold">Produits</h1>
+        <button
+          onClick={() => setModalProduct(null)}
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700"
+        >
+          <Plus size={18} /> Nouveau produit
+        </button>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <SearchBar value={search} onChange={handleSearchChange} placeholder="Rechercher un produit…" />
+        <select
+          value={categoryId}
+          onChange={(e) => {
+            setCategoryId(e.target.value);
+            setPage(1);
+          }}
+          className="border rounded px-3 py-2"
+        >
+          <option value="">Toutes les catégories</option>
+          {categoriesData?.categories.map((cat) => (
+            <option key={cat.id} value={cat.id}>
+              {cat.name}
+            </option>
+          ))}
+        </select>
+        <select
+          value={sort}
+          onChange={(e) => {
+            setSort(e.target.value);
+            setPage(1);
+          }}
+          className="border rounded px-3 py-2"
+        >
+          <option value="recent">Plus récents</option>
+          <option value="popular">Popularité</option>
+          <option value="price_asc">Prix croissant</option>
+          <option value="price_desc">Prix décroissant</option>
+        </select>
+      </div>
+
+      <div className={`bg-white rounded-lg shadow overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
+        <table className="w-full text-sm">
+          <thead className="bg-gray-50 text-left text-gray-500">
+            <tr>
+              <th className="p-3">Produit</th>
+              <th className="p-3">Catégorie</th>
+              <th className="p-3">Prix</th>
+              <th className="p-3">Stock</th>
+              <th className="p-3">Ventes</th>
+              <th className="p-3"></th>
+            </tr>
+          </thead>
+          <tbody className="divide-y">
+            {isLoading && (
+              <tr>
+                <td colSpan={6} className="p-4 text-center text-gray-500">
+                  Chargement…
+                </td>
+              </tr>
+            )}
+            {!isLoading && !data?.products.length && (
+              <tr>
+                <td colSpan={6} className="p-4 text-center text-gray-500">
+                  Aucun produit ne correspond à ces critères.
+                </td>
+              </tr>
+            )}
+            {data?.products.map((product) => (
+              <tr key={product.id}>
+                <td className="p-3 flex items-center gap-3">
+                  <img
+                    src={product.images?.[0]?.url || "https://placehold.co/48x48"}
+                    alt=""
+                    className="w-10 h-10 rounded object-cover"
+                  />
+                  <span className="font-medium">{product.name}</span>
+                </td>
+                <td className="p-3 text-gray-500">{product.category?.name}</td>
+                <td className="p-3">
+                  {Number(product.discountPrice ?? product.price).toFixed(2)}€
+                  {product.discountPrice != null && (
+                    <span className="text-gray-400 line-through ml-2">{Number(product.price).toFixed(2)}€</span>
+                  )}
+                </td>
+                <td className="p-3">
+                  <span className={product.stock <= 0 ? "text-red-500 font-semibold" : ""}>{product.stock}</span>
+                </td>
+                <td className="p-3 text-gray-500">{product.salesCount}</td>
+                <td className="p-3 flex gap-2">
+                  <button
+                    onClick={() => setModalProduct(product)}
+                    className="text-blue-600 hover:underline flex items-center gap-1"
+                  >
+                    <Pencil size={14} /> Modifier
+                  </button>
+                  <button
+                    onClick={() => handleDelete(product.id)}
+                    className="text-red-500 hover:underline flex items-center gap-1"
+                  >
+                    <Trash2 size={14} /> Supprimer
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {data?.meta && <Pagination page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />}
+
+      {modalProduct !== undefined && (
+        <ProductFormModal product={modalProduct} onClose={() => setModalProduct(undefined)} />
+      )}
+    </div>
+  );
+}
+
+export default ProductsList;

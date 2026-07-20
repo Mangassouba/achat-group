@@ -1,10 +1,11 @@
-import Home from "./pages/public/Home.jsx";
+import AuthInitializer from "./app/AuthInitializer.jsx";
+import AppRouter from "./routes/AppRouter.jsx";
 
 function App() {
   return (
-    <div className="">
-      <Home />
-    </div>
+    <AuthInitializer>
+      <AppRouter />
+    </AuthInitializer>
   );
 }
 

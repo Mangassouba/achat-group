@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,9 +19,9 @@ function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Liens utiles</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="/" className="text-gray-400 hover:text-white">Accueil</a></li>
-              <li><a href="/categories" className="text-gray-400 hover:text-white">Catégories</a></li>
-              <li><a href="/contact" className="text-gray-400 hover:text-white">Contact</a></li>
+              <li><Link to="/" className="text-gray-400 hover:text-white">Accueil</Link></li>
+              <li><Link to="/produits" className="text-gray-400 hover:text-white">Catalogue</Link></li>
+              <li><Link to="/panier" className="text-gray-400 hover:text-white">Panier</Link></li>
             </ul>
           </div>
           
@@ -29,9 +29,9 @@ function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Service client</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="/faq" className="text-gray-400 hover:text-white">FAQ</a></li>
-              <li><a href="/livraison" className="text-gray-400 hover:text-white">Livraison</a></li>
-              <li><a href="/retours" className="text-gray-400 hover:text-white">Retours</a></li>
+              <li><Link to="/mes-commandes" className="text-gray-400 hover:text-white">Mes commandes</Link></li>
+              <li><Link to="/connexion" className="text-gray-400 hover:text-white">Connexion</Link></li>
+              <li><Link to="/inscription" className="text-gray-400 hover:text-white">Créer un compte</Link></li>
             </ul>
           </div>
           
