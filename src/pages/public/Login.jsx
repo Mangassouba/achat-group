@@ -22,7 +22,7 @@ function Login() {
     try {
       const data = await login(form).unwrap();
       dispatch(setCredentials(data));
-      navigate(location.state?.from?.pathname || "/", { replace: true });
+      navigate(location.state?.from?.pathname || "/admin", { replace: true });
     } catch (err) {
       setError(err?.data?.message || "Email ou mot de passe incorrect.");
     }
