@@ -9,7 +9,10 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Colonne 1 */}
           <div>
-            <h3 className="text-xl font-bold mb-4">Achat Group</h3>
+            <div className="flex items-center gap-2 mb-4">
+              <img src="/logo.png" alt="Achat Group" className="h-10 w-10 object-contain" />
+              <h3 className="text-xl font-bold">Achat Group</h3>
+            </div>
             <p className="text-gray-400 text-sm">
               Votre boutique en ligne pour tous vos besoins quotidiens.
             </p>

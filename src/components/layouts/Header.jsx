@@ -29,8 +29,9 @@ function Header() {
   return (
     <header className="w-full border-b bg-white sticky top-0 z-20 shadow-sm">
       <div className="flex justify-between items-center w-[90%] max-w-6xl mx-auto py-3">
-        <Link to="/" className="text-xl font-bold text-blue-600" onClick={() => setMenuOpen(false)}>
-          Achat Group
+        <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
+          <img src="/logo.png" alt="Achat Group" className="h-12 w-12 object-contain" />
+          <span className="text-xl font-bold text-blue-600 hidden sm:inline">Achat Group</span>
         </Link>
 
         <nav className="hidden md:flex gap-6 text-gray-700 font-medium">

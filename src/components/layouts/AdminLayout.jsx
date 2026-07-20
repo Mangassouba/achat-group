@@ -59,9 +59,7 @@ function AdminLayout() {
         >
           <div className="p-5 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
-                <ShoppingBag size={18} className="text-black" />
-              </span>
+              <img src="/logo.png" alt="Achat Group" className="w-10 h-10 rounded-lg object-cover" />
               <div>
                 <span className="text-lg font-bold leading-none block">Achat Group</span>
                 <p className="text-xs text-gray-500">Espace administration</p>
