@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { ShoppingCart, LogOut, LayoutDashboard } from "lucide-react";
+import { ShoppingCart, LogOut, LayoutDashboard, Menu, X } from "lucide-react";
 import { selectCartCount } from "../../features/cart/cartSlice.js";
 import { selectCurrentUser, selectIsAuthenticated, logoutLocal } from "../../features/auth/authSlice.js";
 import { useLogoutMutation } from "../../features/auth/authApiSlice.js";
@@ -12,27 +13,31 @@ function Header() {
   const user = useSelector(selectCurrentUser);
   const [logout] = useLogoutMutation();
   const isAdmin = isAuthenticated && user?.role === "ADMIN";
+  const [menuOpen, setMenuOpen] = useState(false);
 
   async function handleLogout() {
     try {
       await logout().unwrap();
     } finally {
       dispatch(logoutLocal());
+      setMenuOpen(false);
     }
   }
 
+  const navLinkClass = ({ isActive }) => (isActive ? "text-blue-600" : "hover:text-blue-600");
+
   return (
-    <header className="flex justify-center items-center w-full border-b bg-white sticky top-0 z-20 shadow-sm">
-      <div className="flex justify-between items-center w-[90%] max-w-6xl py-3">
-        <Link to="/" className="text-xl font-bold text-blue-600">
+    <header className="w-full border-b bg-white sticky top-0 z-20 shadow-sm">
+      <div className="flex justify-between items-center w-[90%] max-w-6xl mx-auto py-3">
+        <Link to="/" className="text-xl font-bold text-blue-600" onClick={() => setMenuOpen(false)}>
           Achat Group
         </Link>
 
         <nav className="hidden md:flex gap-6 text-gray-700 font-medium">
-          <NavLink to="/" className={({ isActive }) => (isActive ? "text-blue-600" : "hover:text-blue-600")} end>
+          <NavLink to="/" className={navLinkClass} end>
             Accueil
           </NavLink>
-          <NavLink to="/produits" className={({ isActive }) => (isActive ? "text-blue-600" : "hover:text-blue-600")}>
+          <NavLink to="/produits" className={navLinkClass}>
             Catalogue
           </NavLink>
           {isAdmin && (
@@ -55,14 +60,43 @@ function Header() {
           {isAdmin && (
             <button
               onClick={handleLogout}
-              className="p-2 rounded text-gray-700 hover:bg-gray-100"
+              className="hidden md:block p-2 rounded text-gray-700 hover:bg-gray-100"
               aria-label="Déconnexion"
             >
               <LogOut size={20} />
             </button>
           )}
+
+          <button
+            onClick={() => setMenuOpen((open) => !open)}
+            className="md:hidden p-2 rounded text-gray-700 hover:bg-gray-100"
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav className="md:hidden border-t bg-white px-[5%] py-3 flex flex-col gap-1 text-gray-700 font-medium">
+          <NavLink to="/" className={navLinkClass} end onClick={() => setMenuOpen(false)} >
+            <div className="py-2">Accueil</div>
+          </NavLink>
+          <NavLink to="/produits" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+            <div className="py-2">Catalogue</div>
+          </NavLink>
+          {isAdmin && (
+            <NavLink to="/admin" className="flex items-center gap-1 hover:text-blue-600 py-2" onClick={() => setMenuOpen(false)}>
+              <LayoutDashboard size={16} /> Admin
+            </NavLink>
+          )}
+          {isAdmin && (
+            <button onClick={handleLogout} className="flex items-center gap-2 py-2 text-left hover:text-blue-600">
+              <LogOut size={16} /> Déconnexion
+            </button>
+          )}
+        </nav>
+      )}
     </header>
   );
 }

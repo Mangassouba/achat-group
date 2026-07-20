@@ -95,7 +95,7 @@ function ProductFormModal({ product, onClose }) {
           <textarea name="description" value={form.description} onChange={handleChange} required rows={3} className={inputClass} />
         </div>
 
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label className={labelClass}>Prix (€)</label>
             <input type="number" step="0.01" name="price" value={form.price} onChange={handleChange} required className={inputClass} />

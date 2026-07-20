@@ -96,7 +96,7 @@ function DashboardHome() {
     <div>
       <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Tableau de bord</h1>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6">
         <KpiCard icon={Layers} label="Aujourd'hui" value={stats?.todayRevenue} className="bg-teal-600" />
         <KpiCard icon={RotateCcw} label="Hier" value={stats?.yesterdayRevenue} className="bg-orange-500" />
         <KpiCard icon={Calendar} label="Ce mois-ci" value={stats?.thisMonthRevenue} className="bg-blue-600" />
@@ -104,7 +104,7 @@ function DashboardHome() {
         <KpiCard icon={TrendingUp} label="Ventes totales" value={stats?.allTimeRevenue} className="bg-emerald-600" />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard icon={ShoppingCart} label="Total commandes" value={stats?.totalOrders} iconBg="bg-orange-500" />
         <StatCard icon={RefreshCw} label="Commandes en attente" value={stats?.pendingOrders} iconBg="bg-teal-600" />
         <StatCard icon={Truck} label="Commandes en cours" value={stats?.processingOrders} iconBg="bg-blue-600" />
