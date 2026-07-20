@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PublicLayout from "../components/layouts/PublicLayout.jsx";
 import AdminLayout from "../components/layouts/AdminLayout.jsx";
-import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminRoute from "./AdminRoute.jsx";
 
 import Home from "../pages/public/Home.jsx";
@@ -10,9 +9,7 @@ import ProductDetail from "../pages/public/ProductDetail.jsx";
 import Panier from "../pages/public/Panier.jsx";
 import Checkout from "../pages/public/Checkout.jsx";
 import OrderConfirmation from "../pages/public/OrderConfirmation.jsx";
-import OrderHistory from "../pages/public/OrderHistory.jsx";
 import Login from "../pages/public/Login.jsx";
-import Register from "../pages/public/Register.jsx";
 import NotFound from "../pages/public/NotFound.jsx";
 
 import DashboardHome from "../pages/admin/DashboardHome.jsx";
@@ -35,11 +32,6 @@ function AppRouter() {
           <Route path="/commande" element={<Checkout />} />
           <Route path="/commande/confirmation/:id" element={<OrderConfirmation />} />
           <Route path="/connexion" element={<Login />} />
-          <Route path="/inscription" element={<Register />} />
-
-          <Route element={<ProtectedRoute />}>
-            <Route path="/mes-commandes" element={<OrderHistory />} />
-          </Route>
         </Route>
 
         <Route element={<AdminRoute />}>

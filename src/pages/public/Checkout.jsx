@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { selectCartItems, selectCartTotal, clearCart } from "../../features/cart/cartSlice.js";
-import { selectCurrentUser } from "../../features/auth/authSlice.js";
 import { useCreateOrderMutation } from "../../features/orders/ordersApiSlice.js";
 
 function Checkout() {
@@ -10,14 +9,13 @@ function Checkout() {
   const navigate = useNavigate();
   const cartItems = useSelector(selectCartItems);
   const total = useSelector(selectCartTotal);
-  const user = useSelector(selectCurrentUser);
   const [createOrder, { isLoading }] = useCreateOrderMutation();
   const [error, setError] = useState("");
 
   const [form, setForm] = useState({
-    customerName: user?.fullName || "",
-    customerPhone: user?.phone || "",
-    customerEmail: user?.email || "",
+    customerName: "",
+    customerPhone: "",
+    customerEmail: "",
     deliveryAddress: "",
   });
 
@@ -108,16 +106,6 @@ function Checkout() {
               className="w-full border rounded px-3 py-2"
             />
           </div>
-
-          {!user && (
-            <p className="text-sm text-gray-500">
-              Vous commandez en tant qu'invité.{" "}
-              <Link to="/connexion" className="text-blue-600 hover:underline">
-                Connectez-vous
-              </Link>{" "}
-              pour retrouver l'historique de vos commandes.
-            </p>
-          )}
 
           {error && <p className="text-red-600 text-sm">{error}</p>}
 

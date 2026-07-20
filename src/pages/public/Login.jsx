@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setCredentials } from "../../features/auth/authSlice.js";
 import { useLoginMutation } from "../../features/auth/authApiSlice.js";
@@ -31,7 +31,8 @@ function Login() {
   return (
     <div className="w-[90%] max-w-md mx-auto py-16">
       <div className="bg-white rounded-xl shadow-lg p-8">
-        <h1 className="text-2xl font-bold mb-6 text-center">Connexion</h1>
+        <h1 className="text-2xl font-bold mb-1 text-center">Connexion</h1>
+        <p className="text-sm text-gray-500 text-center mb-6">Espace réservé à l'équipe Achat Group</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -67,13 +68,6 @@ function Login() {
             {isLoading ? "Connexion…" : "Se connecter"}
           </button>
         </form>
-
-        <p className="text-sm text-gray-600 text-center mt-6">
-          Pas encore de compte ?{" "}
-          <Link to="/inscription" className="text-blue-600 hover:underline">
-            Créer un compte
-          </Link>
-        </p>
       </div>
     </div>
   );

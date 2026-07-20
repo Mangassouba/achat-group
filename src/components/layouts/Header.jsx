@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { ShoppingCart, User, LogOut, PackageSearch, LayoutDashboard } from "lucide-react";
+import { ShoppingCart, LogOut, LayoutDashboard } from "lucide-react";
 import { selectCartCount } from "../../features/cart/cartSlice.js";
 import { selectCurrentUser, selectIsAuthenticated, logoutLocal } from "../../features/auth/authSlice.js";
 import { useLogoutMutation } from "../../features/auth/authApiSlice.js";
@@ -11,6 +11,7 @@ function Header() {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const user = useSelector(selectCurrentUser);
   const [logout] = useLogoutMutation();
+  const isAdmin = isAuthenticated && user?.role === "ADMIN";
 
   async function handleLogout() {
     try {
@@ -34,12 +35,7 @@ function Header() {
           <NavLink to="/produits" className={({ isActive }) => (isActive ? "text-blue-600" : "hover:text-blue-600")}>
             Catalogue
           </NavLink>
-          {isAuthenticated && (
-            <NavLink to="/mes-commandes" className={({ isActive }) => (isActive ? "text-blue-600" : "hover:text-blue-600")}>
-              Mes commandes
-            </NavLink>
-          )}
-          {user?.role === "ADMIN" && (
+          {isAdmin && (
             <NavLink to="/admin" className="flex items-center gap-1 hover:text-blue-600">
               <LayoutDashboard size={16} /> Admin
             </NavLink>
@@ -56,26 +52,14 @@ function Header() {
             )}
           </Link>
 
-          {isAuthenticated ? (
-            <div className="flex items-center gap-2">
-              <Link
-                to="/mes-commandes"
-                className="hidden sm:flex items-center gap-1 text-sm text-gray-700 hover:text-blue-600"
-              >
-                <PackageSearch size={16} /> {user?.fullName}
-              </Link>
-              <button
-                onClick={handleLogout}
-                className="p-2 rounded text-gray-700 hover:bg-gray-100"
-                aria-label="Déconnexion"
-              >
-                <LogOut size={20} />
-              </button>
-            </div>
-          ) : (
-            <Link to="/connexion" className="bg-blue-500 p-2 rounded text-white hover:bg-blue-600 flex items-center gap-1">
-              <User size={18} /> Connexion
-            </Link>
+          {isAdmin && (
+            <button
+              onClick={handleLogout}
+              className="p-2 rounded text-gray-700 hover:bg-gray-100"
+              aria-label="Déconnexion"
+            >
+              <LogOut size={20} />
+            </button>
           )}
         </div>
       </div>

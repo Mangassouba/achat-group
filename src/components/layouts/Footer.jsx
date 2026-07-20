@@ -28,10 +28,9 @@ function Footer() {
           {/* Colonne 3 */}
           <div>
             <h4 className="font-semibold mb-4">Service client</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link to="/mes-commandes" className="text-gray-400 hover:text-white">Mes commandes</Link></li>
-              <li><Link to="/connexion" className="text-gray-400 hover:text-white">Connexion</Link></li>
-              <li><Link to="/inscription" className="text-gray-400 hover:text-white">Créer un compte</Link></li>
+            <ul className="space-y-2 text-sm text-gray-400">
+              <li>Aucun compte requis pour commander</li>
+              <li>Commandez en quelques clics</li>
             </ul>
           </div>
           
@@ -46,8 +45,11 @@ function Footer() {
           </div>
         </div>
         
-        <div className="border-t border-gray-800 mt-8 pt-6 text-center text-gray-400 text-sm">
-          &copy; {currentYear} Achat Group. Tous droits réservés.
+        <div className="border-t border-gray-800 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-center text-gray-400 text-sm">
+          <span>&copy; {currentYear} Achat Group. Tous droits réservés.</span>
+          <Link to="/connexion" className="text-gray-500 hover:text-white text-xs">
+            Espace administration
+          </Link>
         </div>
       </div>
     </footer>
