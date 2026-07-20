@@ -9,14 +9,20 @@ const STATUSES = ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", 
 
 function OrdersList() {
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(15);
   const [status, setStatus] = useState("");
   const [search, setSearch] = useState("");
   const { data, isLoading, isFetching } = useGetAllOrdersQuery({
     page,
-    limit: 15,
+    limit,
     status: status || undefined,
     search: search || undefined,
   });
+
+  function handleLimitChange(newLimit) {
+    setLimit(newLimit);
+    setPage(1);
+  }
 
   return (
     <div>
@@ -97,7 +103,16 @@ function OrdersList() {
         </table>
       </div>
 
-      {data?.meta && <Pagination page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />}
+      {data?.meta && (
+        <Pagination
+          page={data.meta.page}
+          totalPages={data.meta.totalPages}
+          onPageChange={setPage}
+          pageSize={limit}
+          onPageSizeChange={handleLimitChange}
+          pageSizeOptions={[15, 25, 50]}
+        />
+      )}
     </div>
   );
 }

@@ -1,9 +1,10 @@
 import { apiSlice } from "../apiSlice.js";
+import { toQueryString } from "../toQueryString.js";
 
 export const categoriesApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getCategories: builder.query({
-      query: () => "/categories",
+      query: (params) => `/categories${toQueryString(params)}`,
       providesTags: (result) =>
         result
           ? [...result.categories.map((c) => ({ type: "Category", id: c.id })), { type: "Category", id: "LIST" }]

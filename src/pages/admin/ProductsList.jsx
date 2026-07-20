@@ -11,14 +11,20 @@ const selectClass =
 
 function ProductsList() {
   const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [sort, setSort] = useState("recent");
 
   const queryParams = useMemo(
-    () => ({ page, limit: 10, search, categoryId, sort }),
-    [page, search, categoryId, sort]
+    () => ({ page, limit, search, categoryId, sort }),
+    [page, limit, search, categoryId, sort]
   );
+
+  function handleLimitChange(newLimit) {
+    setLimit(newLimit);
+    setPage(1);
+  }
 
   const { data, isLoading, isFetching } = useGetProductsQuery(queryParams);
   const { data: categoriesData } = useGetCategoriesQuery();
@@ -148,7 +154,15 @@ function ProductsList() {
         </table>
       </div>
 
-      {data?.meta && <Pagination page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />}
+      {data?.meta && (
+        <Pagination
+          page={data.meta.page}
+          totalPages={data.meta.totalPages}
+          onPageChange={setPage}
+          pageSize={limit}
+          onPageSizeChange={handleLimitChange}
+        />
+      )}
 
       {modalProduct !== undefined && (
         <ProductFormModal product={modalProduct} onClose={() => setModalProduct(undefined)} />

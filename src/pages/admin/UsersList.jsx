@@ -9,6 +9,7 @@ import {
 } from "../../features/users/usersApiSlice.js";
 import Modal from "../../components/ui/Modal.jsx";
 import SearchBar from "../../components/ui/SearchBar.jsx";
+import Pagination from "../../components/ui/Pagination.jsx";
 
 const ROLES = ["CLIENT", "ADMIN", "LIVREUR"];
 
@@ -24,10 +25,19 @@ const emptyEditForm = { fullName: "", email: "", phone: "" };
 function UsersList() {
   const [roleFilter, setRoleFilter] = useState("");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
   const { data, isLoading, isFetching } = useGetUsersQuery({
     role: roleFilter || undefined,
     search: search || undefined,
+    page,
+    limit,
   });
+
+  function handleLimitChange(newLimit) {
+    setLimit(newLimit);
+    setPage(1);
+  }
   const [createUser, { isLoading: creating }] = useCreateUserMutation();
   const [updateUser, { isLoading: savingEdit }] = useUpdateUserMutation();
   const [updateRole] = useUpdateUserRoleMutation();
@@ -93,8 +103,22 @@ function UsersList() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <SearchBar value={search} onChange={setSearch} placeholder="Rechercher par nom ou email…" />
-        <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className={selectClass}>
+        <SearchBar
+          value={search}
+          onChange={(value) => {
+            setSearch(value);
+            setPage(1);
+          }}
+          placeholder="Rechercher par nom ou email…"
+        />
+        <select
+          value={roleFilter}
+          onChange={(e) => {
+            setRoleFilter(e.target.value);
+            setPage(1);
+          }}
+          className={selectClass}
+        >
           <option value="">Tous les rôles</option>
           {ROLES.map((r) => (
             <option key={r} value={r}>
@@ -161,6 +185,16 @@ function UsersList() {
           </tbody>
         </table>
       </div>
+
+      {data?.meta && (
+        <Pagination
+          page={data.meta.page}
+          totalPages={data.meta.totalPages}
+          onPageChange={setPage}
+          pageSize={limit}
+          onPageSizeChange={handleLimitChange}
+        />
+      )}
 
       {showCreate && (
         <Modal title="Nouvel utilisateur" onClose={() => setShowCreate(false)}>

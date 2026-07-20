@@ -5,6 +5,7 @@ import { useGetUsersQuery } from "../../features/users/usersApiSlice.js";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import Modal from "../../components/ui/Modal.jsx";
 import SearchBar from "../../components/ui/SearchBar.jsx";
+import Pagination from "../../components/ui/Pagination.jsx";
 
 const STATUSES = ["UNASSIGNED", "ASSIGNED", "IN_TRANSIT", "DELIVERED", "FAILED"];
 
@@ -22,12 +23,21 @@ function toDateInputValue(isoString) {
 function DeliveriesList() {
   const [statusFilter, setStatusFilter] = useState("");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
   const { data, isLoading, isFetching } = useGetDeliveriesQuery({
     status: statusFilter || undefined,
     search: search || undefined,
+    page,
+    limit,
   });
   const { data: livreursData } = useGetUsersQuery({ role: "LIVREUR" });
   const [updateDelivery, { isLoading: saving }] = useUpdateDeliveryMutation();
+
+  function handleLimitChange(newLimit) {
+    setLimit(newLimit);
+    setPage(1);
+  }
 
   const [editingDelivery, setEditingDelivery] = useState(null);
   const [form, setForm] = useState({ assignedToId: "", status: "UNASSIGNED", scheduledDate: "", notes: "" });
@@ -68,8 +78,22 @@ function DeliveriesList() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <SearchBar value={search} onChange={setSearch} placeholder="Rechercher par n° de commande, client…" />
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass}>
+        <SearchBar
+          value={search}
+          onChange={(value) => {
+            setSearch(value);
+            setPage(1);
+          }}
+          placeholder="Rechercher par n° de commande, client…"
+        />
+        <select
+          value={statusFilter}
+          onChange={(e) => {
+            setStatusFilter(e.target.value);
+            setPage(1);
+          }}
+          className={selectClass}
+        >
           <option value="">Tous les statuts</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -127,6 +151,16 @@ function DeliveriesList() {
           </tbody>
         </table>
       </div>
+
+      {data?.meta && (
+        <Pagination
+          page={data.meta.page}
+          totalPages={data.meta.totalPages}
+          onPageChange={setPage}
+          pageSize={limit}
+          onPageSizeChange={handleLimitChange}
+        />
+      )}
 
       {editingDelivery && (
         <Modal title={`Livraison — ${editingDelivery.order?.orderNumber}`} onClose={() => setEditingDelivery(null)}>

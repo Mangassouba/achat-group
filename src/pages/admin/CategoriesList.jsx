@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Plus, Pencil, Trash2, X } from "lucide-react";
 import {
   useGetCategoriesQuery,
@@ -7,6 +7,7 @@ import {
   useDeleteCategoryMutation,
 } from "../../features/categories/categoriesApiSlice.js";
 import SearchBar from "../../components/ui/SearchBar.jsx";
+import Pagination from "../../components/ui/Pagination.jsx";
 
 const inputClass =
   "bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
@@ -14,18 +15,18 @@ const inputClass =
 const emptyForm = { name: "", description: "", icon: "" };
 
 function CategoriesList() {
-  const { data, isLoading } = useGetCategoriesQuery();
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const { data, isLoading, isFetching } = useGetCategoriesQuery({ search: search || undefined, page, limit });
   const [createCategory] = useCreateCategoryMutation();
   const [updateCategory] = useUpdateCategoryMutation();
   const [deleteCategory] = useDeleteCategoryMutation();
 
-  const [search, setSearch] = useState("");
-  const filteredCategories = useMemo(() => {
-    if (!data?.categories) return [];
-    const term = search.trim().toLowerCase();
-    if (!term) return data.categories;
-    return data.categories.filter((cat) => cat.name.toLowerCase().includes(term));
-  }, [data, search]);
+  function handleLimitChange(newLimit) {
+    setLimit(newLimit);
+    setPage(1);
+  }
 
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -117,10 +118,17 @@ function CategoriesList() {
       )}
 
       <div className="mb-6 max-w-sm">
-        <SearchBar value={search} onChange={setSearch} placeholder="Rechercher une catégorie…" />
+        <SearchBar
+          value={search}
+          onChange={(value) => {
+            setSearch(value);
+            setPage(1);
+          }}
+          placeholder="Rechercher une catégorie…"
+        />
       </div>
 
-      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-x-auto">
+      <div className={`bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
         <table className="w-full text-sm">
           <thead className="bg-gray-50 dark:bg-gray-800/50 text-left text-gray-500 dark:text-gray-400">
             <tr>
@@ -138,14 +146,14 @@ function CategoriesList() {
                 </td>
               </tr>
             )}
-            {!isLoading && !filteredCategories.length && (
+            {!isLoading && !data?.categories.length && (
               <tr>
                 <td colSpan={4} className="p-4 text-center text-gray-500">
                   Aucune catégorie ne correspond à cette recherche.
                 </td>
               </tr>
             )}
-            {filteredCategories.map((cat) => (
+            {data?.categories.map((cat) => (
               <tr key={cat.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
                 <td className="p-3 font-medium text-gray-900 dark:text-white">
                   {cat.icon ? `${cat.icon} ` : ""}
@@ -166,6 +174,16 @@ function CategoriesList() {
           </tbody>
         </table>
       </div>
+
+      {data?.meta && (
+        <Pagination
+          page={data.meta.page}
+          totalPages={data.meta.totalPages}
+          onPageChange={setPage}
+          pageSize={limit}
+          onPageSizeChange={handleLimitChange}
+        />
+      )}
     </div>
   );
 }
