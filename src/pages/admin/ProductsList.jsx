@@ -7,7 +7,7 @@ import SearchBar from "../../components/ui/SearchBar.jsx";
 import ProductFormModal from "./ProductFormModal.jsx";
 
 const selectClass =
-  "bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
+  "bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
 
 function ProductsList() {
   const [page, setPage] = useState(1);
@@ -39,7 +39,7 @@ function ProductsList() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-white">Produits</h1>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Produits</h1>
         <button
           onClick={() => setModalProduct(null)}
           className="bg-emerald-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-emerald-500"
@@ -49,7 +49,7 @@ function ProductsList() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <SearchBar dark value={search} onChange={handleSearchChange} placeholder="Rechercher un produit…" />
+        <SearchBar value={search} onChange={handleSearchChange} placeholder="Rechercher un produit…" />
         <select
           value={categoryId}
           onChange={(e) => {
@@ -80,9 +80,9 @@ function ProductsList() {
         </select>
       </div>
 
-      <div className={`bg-gray-900 border border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
+      <div className={`bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
         <table className="w-full text-sm">
-          <thead className="bg-gray-800/50 text-left text-gray-400">
+          <thead className="bg-gray-50 dark:bg-gray-800/50 text-left text-gray-500 dark:text-gray-400">
             <tr>
               <th className="p-3">Produit</th>
               <th className="p-3">Catégorie</th>
@@ -92,7 +92,7 @@ function ProductsList() {
               <th className="p-3"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-800">
+          <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
             {isLoading && (
               <tr>
                 <td colSpan={6} className="p-4 text-center text-gray-500">
@@ -108,36 +108,36 @@ function ProductsList() {
               </tr>
             )}
             {data?.products.map((product) => (
-              <tr key={product.id} className="hover:bg-gray-800/40">
+              <tr key={product.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
                 <td className="p-3 flex items-center gap-3">
                   <img
                     src={product.images?.[0]?.url || "https://placehold.co/48x48"}
                     alt=""
                     className="w-10 h-10 rounded object-cover"
                   />
-                  <span className="font-medium text-white">{product.name}</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{product.name}</span>
                 </td>
-                <td className="p-3 text-gray-400">{product.category?.name}</td>
-                <td className="p-3 text-gray-200">
+                <td className="p-3 text-gray-500 dark:text-gray-400">{product.category?.name}</td>
+                <td className="p-3 text-gray-700 dark:text-gray-200">
                   {Number(product.discountPrice ?? product.price).toFixed(2)}€
                   {product.discountPrice != null && (
-                    <span className="text-gray-500 line-through ml-2">{Number(product.price).toFixed(2)}€</span>
+                    <span className="text-gray-400 dark:text-gray-500 line-through ml-2">{Number(product.price).toFixed(2)}€</span>
                   )}
                 </td>
                 <td className="p-3">
-                  <span className={product.stock <= 0 ? "text-red-400 font-semibold" : "text-gray-200"}>{product.stock}</span>
+                  <span className={product.stock <= 0 ? "text-red-600 dark:text-red-400 font-semibold" : "text-gray-700 dark:text-gray-200"}>{product.stock}</span>
                 </td>
-                <td className="p-3 text-gray-400">{product.salesCount}</td>
+                <td className="p-3 text-gray-500 dark:text-gray-400">{product.salesCount}</td>
                 <td className="p-3 flex gap-3">
                   <button
                     onClick={() => setModalProduct(product)}
-                    className="text-emerald-400 hover:underline flex items-center gap-1"
+                    className="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
                   >
                     <Pencil size={14} /> Modifier
                   </button>
                   <button
                     onClick={() => handleDelete(product.id)}
-                    className="text-red-400 hover:underline flex items-center gap-1"
+                    className="text-red-600 dark:text-red-400 hover:underline flex items-center gap-1"
                   >
                     <Trash2 size={14} /> Supprimer
                   </button>
@@ -148,7 +148,7 @@ function ProductsList() {
         </table>
       </div>
 
-      {data?.meta && <Pagination dark page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />}
+      {data?.meta && <Pagination page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />}
 
       {modalProduct !== undefined && (
         <ProductFormModal product={modalProduct} onClose={() => setModalProduct(undefined)} />

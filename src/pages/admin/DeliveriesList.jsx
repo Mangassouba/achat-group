@@ -9,10 +9,10 @@ import SearchBar from "../../components/ui/SearchBar.jsx";
 const STATUSES = ["UNASSIGNED", "ASSIGNED", "IN_TRANSIT", "DELIVERED", "FAILED"];
 
 const inputClass =
-  "w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
-const labelClass = "block text-sm font-medium text-gray-400 mb-1";
+  "w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
+const labelClass = "block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1";
 const selectClass =
-  "bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
+  "bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
 
 function toDateInputValue(isoString) {
   if (!isoString) return "";
@@ -64,11 +64,11 @@ function DeliveriesList() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-white">Livraisons</h1>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Livraisons</h1>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <SearchBar dark value={search} onChange={setSearch} placeholder="Rechercher par n° de commande, client…" />
+        <SearchBar value={search} onChange={setSearch} placeholder="Rechercher par n° de commande, client…" />
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectClass}>
           <option value="">Tous les statuts</option>
           {STATUSES.map((s) => (
@@ -79,9 +79,9 @@ function DeliveriesList() {
         </select>
       </div>
 
-      <div className={`bg-gray-900 border border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
+      <div className={`bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
         <table className="w-full text-sm">
-          <thead className="bg-gray-800/50 text-left text-gray-400">
+          <thead className="bg-gray-50 dark:bg-gray-800/50 text-left text-gray-500 dark:text-gray-400">
             <tr>
               <th className="p-3">Commande</th>
               <th className="p-3">Adresse</th>
@@ -91,7 +91,7 @@ function DeliveriesList() {
               <th className="p-3"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-800">
+          <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
             {isLoading && (
               <tr>
                 <td colSpan={6} className="p-4 text-center text-gray-500">
@@ -107,18 +107,18 @@ function DeliveriesList() {
               </tr>
             )}
             {data?.deliveries.map((delivery) => (
-              <tr key={delivery.id} className="hover:bg-gray-800/40">
-                <td className="p-3 font-medium text-white">{delivery.order?.orderNumber}</td>
-                <td className="p-3 text-gray-400">{delivery.order?.deliveryAddress}</td>
-                <td className="p-3 text-gray-200">{delivery.assignedTo?.fullName || "-"}</td>
-                <td className="p-3 text-gray-400">
+              <tr key={delivery.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
+                <td className="p-3 font-medium text-gray-900 dark:text-white">{delivery.order?.orderNumber}</td>
+                <td className="p-3 text-gray-500 dark:text-gray-400">{delivery.order?.deliveryAddress}</td>
+                <td className="p-3 text-gray-700 dark:text-gray-200">{delivery.assignedTo?.fullName || "-"}</td>
+                <td className="p-3 text-gray-500 dark:text-gray-400">
                   {delivery.scheduledDate ? new Date(delivery.scheduledDate).toLocaleDateString("fr-FR") : "-"}
                 </td>
                 <td className="p-3">
-                  <StatusBadge dark status={delivery.status} type="delivery" />
+                  <StatusBadge status={delivery.status} type="delivery" />
                 </td>
                 <td className="p-3">
-                  <button onClick={() => openEdit(delivery)} className="text-emerald-400 hover:underline flex items-center gap-1">
+                  <button onClick={() => openEdit(delivery)} className="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
                     <Pencil size={14} /> Détails
                   </button>
                 </td>
@@ -129,7 +129,7 @@ function DeliveriesList() {
       </div>
 
       {editingDelivery && (
-        <Modal dark title={`Livraison — ${editingDelivery.order?.orderNumber}`} onClose={() => setEditingDelivery(null)}>
+        <Modal title={`Livraison — ${editingDelivery.order?.orderNumber}`} onClose={() => setEditingDelivery(null)}>
           <form onSubmit={handleSubmit} className="space-y-4">
             <p className="text-sm text-gray-500">{editingDelivery.order?.deliveryAddress}</p>
 
@@ -176,7 +176,7 @@ function DeliveriesList() {
               <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={3} className={inputClass} />
             </div>
 
-            {error && <p className="text-red-400 text-sm">{error}</p>}
+            {error && <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>}
 
             <button
               type="submit"

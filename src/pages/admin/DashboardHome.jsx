@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSelector } from "react-redux";
 import { Layers, RotateCcw, Calendar, CalendarDays, TrendingUp, ShoppingCart, RefreshCw, Truck, CheckCircle2 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -14,12 +15,12 @@ import {
 } from "recharts";
 import { useGetOrderStatsQuery } from "../../features/orders/ordersApiSlice.js";
 import { useGetPopularProductsQuery } from "../../features/products/productsApiSlice.js";
+import { selectThemeMode } from "../../features/theme/themeSlice.js";
 
-// Validated dark-surface categorical slots (blue, green, magenta, yellow) — see dataviz palette reference.
-const PIE_COLORS = ["#3987e5", "#008300", "#d55181", "#c98500"];
-const CHART_SURFACE = "#0d0d0f";
-const GRID_COLOR = "#2c2c2a";
-const AXIS_COLOR = "#898781";
+// Validated categorical slots (blue, green, magenta, yellow) — dataviz palette reference, light and dark steps.
+const PIE_COLORS_DARK = ["#3987e5", "#008300", "#d55181", "#c98500"];
+const PIE_COLORS_LIGHT = ["#2a78d6", "#008300", "#e87ba4", "#eda100"];
+const AXIS_COLOR = "#898781"; // "muted" ink — identical on both surfaces per the palette reference
 
 function formatCurrency(value) {
   return `${Number(value || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}€`;
@@ -37,13 +38,13 @@ function KpiCard({ icon: Icon, label, value, className }) {
 
 function StatCard({ icon: Icon, label, value, iconBg }) {
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 flex items-center gap-4">
+    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 flex items-center gap-4">
       <div className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${iconBg}`}>
         <Icon className="text-white" size={20} />
       </div>
       <div>
-        <p className="text-gray-400 text-sm">{label}</p>
-        <p className="text-white text-xl font-bold">{value ?? "…"}</p>
+        <p className="text-gray-500 dark:text-gray-400 text-sm">{label}</p>
+        <p className="text-gray-900 dark:text-white text-xl font-bold">{value ?? "…"}</p>
       </div>
     </div>
   );
@@ -52,10 +53,10 @@ function StatCard({ icon: Icon, label, value, iconBg }) {
 function ChartTooltip({ active, payload, label, formatter }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm shadow-xl">
-      {label && <p className="text-gray-400 mb-1">{label}</p>}
+    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm shadow-xl">
+      {label && <p className="text-gray-500 dark:text-gray-400 mb-1">{label}</p>}
       {payload.map((entry) => (
-        <p key={entry.dataKey ?? entry.name} className="text-white font-semibold">
+        <p key={entry.dataKey ?? entry.name} className="text-gray-900 dark:text-white font-semibold">
           {entry.name && !label ? `${entry.name}: ` : ""}
           {formatter ? formatter(entry.value) : entry.value}
         </p>
@@ -68,6 +69,11 @@ function DashboardHome() {
   const { data: statsData, isLoading: statsLoading } = useGetOrderStatsQuery();
   const { data: popularData } = useGetPopularProductsQuery(4);
   const [metric, setMetric] = useState("revenue");
+  const isDark = useSelector(selectThemeMode) === "dark";
+
+  const chartSurface = isDark ? "#0d0d0f" : "#fcfcfb";
+  const gridColor = isDark ? "#2c2c2a" : "#e1e0d9";
+  const pieColors = isDark ? PIE_COLORS_DARK : PIE_COLORS_LIGHT;
 
   const stats = statsData?.stats;
 
@@ -88,7 +94,7 @@ function DashboardHome() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-white mb-8">Tableau de bord</h1>
+      <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Tableau de bord</h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mb-6">
         <KpiCard icon={Layers} label="Aujourd'hui" value={stats?.todayRevenue} className="bg-teal-600" />
@@ -106,13 +112,15 @@ function DashboardHome() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-          <h2 className="text-white font-bold text-lg mb-4">Ventes de la semaine</h2>
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
+          <h2 className="text-gray-900 dark:text-white font-bold text-lg mb-4">Ventes de la semaine</h2>
           <div className="flex gap-2 mb-4">
             <button
               onClick={() => setMetric("revenue")}
               className={`px-3 py-1 rounded text-sm font-medium border-b-2 ${
-                metric === "revenue" ? "text-emerald-400 border-emerald-500" : "text-gray-400 border-transparent hover:text-gray-200"
+                metric === "revenue"
+                  ? "text-emerald-600 dark:text-emerald-400 border-emerald-500"
+                  : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
               }`}
             >
               Ventes
@@ -120,7 +128,9 @@ function DashboardHome() {
             <button
               onClick={() => setMetric("orders")}
               className={`px-3 py-1 rounded text-sm font-medium border-b-2 ${
-                metric === "orders" ? "text-emerald-400 border-emerald-500" : "text-gray-400 border-transparent hover:text-gray-200"
+                metric === "orders"
+                  ? "text-emerald-600 dark:text-emerald-400 border-emerald-500"
+                  : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
               }`}
             >
               Commandes
@@ -132,14 +142,14 @@ function DashboardHome() {
           ) : (
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={chartData} margin={{ left: -10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} vertical={false} />
-                <XAxis dataKey="label" stroke={AXIS_COLOR} tick={{ fill: AXIS_COLOR, fontSize: 12 }} axisLine={{ stroke: GRID_COLOR }} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                <XAxis dataKey="label" stroke={AXIS_COLOR} tick={{ fill: AXIS_COLOR, fontSize: 12 }} axisLine={{ stroke: gridColor }} tickLine={false} />
                 <YAxis stroke={AXIS_COLOR} tick={{ fill: AXIS_COLOR, fontSize: 12 }} axisLine={false} tickLine={false} width={60} />
                 <Tooltip
                   content={
                     <ChartTooltip formatter={(v) => (metric === "revenue" ? formatCurrency(v) : `${v} commande${v > 1 ? "s" : ""}`)} />
                   }
-                  cursor={{ stroke: GRID_COLOR }}
+                  cursor={{ stroke: gridColor }}
                 />
                 <Line
                   type="monotone"
@@ -147,15 +157,15 @@ function DashboardHome() {
                   stroke="#10b981"
                   strokeWidth={2}
                   dot={{ r: 4, fill: "#10b981", strokeWidth: 0 }}
-                  activeDot={{ r: 6, fill: "#10b981", stroke: CHART_SURFACE, strokeWidth: 2 }}
+                  activeDot={{ r: 6, fill: "#10b981", stroke: chartSurface, strokeWidth: 2 }}
                 />
               </LineChart>
             </ResponsiveContainer>
           )}
         </div>
 
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-          <h2 className="text-white font-bold text-lg mb-4">Produits les plus vendus</h2>
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
+          <h2 className="text-gray-900 dark:text-white font-bold text-lg mb-4">Produits les plus vendus</h2>
 
           {!hasSales ? (
             <p className="text-gray-500 text-sm py-16 text-center">Pas encore de ventes à afficher.</p>
@@ -163,8 +173,8 @@ function DashboardHome() {
             <>
               <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4">
                 {pieData.map((entry, i) => (
-                  <div key={entry.name} className="flex items-center gap-2 text-sm text-gray-300">
-                    <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: PIE_COLORS[i % PIE_COLORS.length] }} />
+                  <div key={entry.name} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: pieColors[i % pieColors.length] }} />
                     {entry.name}
                   </div>
                 ))}
@@ -178,11 +188,11 @@ function DashboardHome() {
                     innerRadius={60}
                     outerRadius={100}
                     paddingAngle={2}
-                    stroke={CHART_SURFACE}
+                    stroke={chartSurface}
                     strokeWidth={2}
                   >
                     {pieData.map((entry, i) => (
-                      <Cell key={entry.name} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                      <Cell key={entry.name} fill={pieColors[i % pieColors.length]} />
                     ))}
                   </Pie>
                   <Tooltip content={<ChartTooltip formatter={(v) => `${v} vente${v > 1 ? "s" : ""}`} />} />

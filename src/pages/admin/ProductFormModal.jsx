@@ -10,8 +10,8 @@ import { useGetCategoriesQuery } from "../../features/categories/categoriesApiSl
 import Modal from "../../components/ui/Modal.jsx";
 
 const inputClass =
-  "w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
-const labelClass = "block text-sm font-medium text-gray-400 mb-1";
+  "w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
+const labelClass = "block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1";
 
 function toFormState(product) {
   return {
@@ -83,7 +83,7 @@ function ProductFormModal({ product, onClose }) {
   }
 
   return (
-    <Modal dark title={isEdit ? `Modifier ${currentProduct.name}` : "Nouveau produit"} onClose={onClose}>
+    <Modal title={isEdit ? `Modifier ${currentProduct.name}` : "Nouveau produit"} onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className={labelClass}>Nom</label>
@@ -122,12 +122,12 @@ function ProductFormModal({ product, onClose }) {
           </select>
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-gray-300">
+        <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
           <input type="checkbox" name="isFeatured" checked={form.isFeatured} onChange={handleChange} className="accent-emerald-500" />
           Mettre en avant (produit populaire)
         </label>
 
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>}
 
         <button
           type="submit"
@@ -139,12 +139,12 @@ function ProductFormModal({ product, onClose }) {
       </form>
 
       {isEdit && (
-        <div className="mt-6 pt-6 border-t border-gray-800">
-          <h3 className="font-semibold text-white mb-3">Images</h3>
+        <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+          <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Images</h3>
           <div className="flex flex-wrap gap-3 mb-4">
             {currentProduct.images?.map((img) => (
               <div key={img.id} className="relative">
-                <img src={img.url} alt="" className="w-20 h-20 object-cover rounded border border-gray-700" />
+                <img src={img.url} alt="" className="w-20 h-20 object-cover rounded border border-gray-300 dark:border-gray-700" />
                 <button
                   onClick={() => handleRemoveImage(img.id)}
                   className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1"
@@ -162,7 +162,7 @@ function ProductFormModal({ product, onClose }) {
               onChange={(e) => setNewImageUrl(e.target.value)}
               className={`flex-1 ${inputClass}`}
             />
-            <button type="submit" className="bg-gray-700 text-white px-4 py-2 rounded-lg hover:bg-gray-600">
+            <button type="submit" className="bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600">
               Ajouter
             </button>
           </form>

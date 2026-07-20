@@ -13,10 +13,10 @@ import SearchBar from "../../components/ui/SearchBar.jsx";
 const ROLES = ["CLIENT", "ADMIN", "LIVREUR"];
 
 const inputClass =
-  "w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
-const labelClass = "block text-sm font-medium text-gray-400 mb-1";
+  "w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
+const labelClass = "block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1";
 const selectClass =
-  "bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
+  "bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
 
 const emptyCreateForm = { fullName: "", email: "", phone: "", password: "", role: "CLIENT" };
 const emptyEditForm = { fullName: "", email: "", phone: "" };
@@ -83,7 +83,7 @@ function UsersList() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-white">Utilisateurs</h1>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Utilisateurs</h1>
         <button
           onClick={openCreate}
           className="bg-emerald-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-emerald-500"
@@ -93,7 +93,7 @@ function UsersList() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <SearchBar dark value={search} onChange={setSearch} placeholder="Rechercher par nom ou email…" />
+        <SearchBar value={search} onChange={setSearch} placeholder="Rechercher par nom ou email…" />
         <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className={selectClass}>
           <option value="">Tous les rôles</option>
           {ROLES.map((r) => (
@@ -104,9 +104,9 @@ function UsersList() {
         </select>
       </div>
 
-      <div className={`bg-gray-900 border border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
+      <div className={`bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
         <table className="w-full text-sm">
-          <thead className="bg-gray-800/50 text-left text-gray-400">
+          <thead className="bg-gray-50 dark:bg-gray-800/50 text-left text-gray-500 dark:text-gray-400">
             <tr>
               <th className="p-3">Nom</th>
               <th className="p-3">Email</th>
@@ -115,7 +115,7 @@ function UsersList() {
               <th className="p-3"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-800">
+          <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
             {isLoading && (
               <tr>
                 <td colSpan={5} className="p-4 text-center text-gray-500">
@@ -131,15 +131,15 @@ function UsersList() {
               </tr>
             )}
             {data?.users.map((user) => (
-              <tr key={user.id} className="hover:bg-gray-800/40">
-                <td className="p-3 font-medium text-white">{user.fullName}</td>
-                <td className="p-3 text-gray-400">{user.email}</td>
-                <td className="p-3 text-gray-400">{user.phone || "-"}</td>
+              <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
+                <td className="p-3 font-medium text-gray-900 dark:text-white">{user.fullName}</td>
+                <td className="p-3 text-gray-500 dark:text-gray-400">{user.email}</td>
+                <td className="p-3 text-gray-500 dark:text-gray-400">{user.phone || "-"}</td>
                 <td className="p-3">
                   <select
                     value={user.role}
                     onChange={(e) => updateRole({ id: user.id, role: e.target.value })}
-                    className="bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
                     {ROLES.map((r) => (
                       <option key={r} value={r}>
@@ -149,10 +149,10 @@ function UsersList() {
                   </select>
                 </td>
                 <td className="p-3 flex gap-3">
-                  <button onClick={() => openEdit(user)} className="text-emerald-400 hover:underline flex items-center gap-1">
+                  <button onClick={() => openEdit(user)} className="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
                     <Pencil size={14} /> Modifier
                   </button>
-                  <button onClick={() => handleDelete(user.id)} className="text-red-400 hover:underline flex items-center gap-1">
+                  <button onClick={() => handleDelete(user.id)} className="text-red-600 dark:text-red-400 hover:underline flex items-center gap-1">
                     <Trash2 size={14} /> Supprimer
                   </button>
                 </td>
@@ -163,7 +163,7 @@ function UsersList() {
       </div>
 
       {showCreate && (
-        <Modal dark title="Nouvel utilisateur" onClose={() => setShowCreate(false)}>
+        <Modal title="Nouvel utilisateur" onClose={() => setShowCreate(false)}>
           <form onSubmit={handleCreate} className="space-y-4">
             <div>
               <label className={labelClass}>Nom complet</label>
@@ -218,7 +218,7 @@ function UsersList() {
               </select>
             </div>
 
-            {createError && <p className="text-red-400 text-sm">{createError}</p>}
+            {createError && <p className="text-red-600 dark:text-red-400 text-sm">{createError}</p>}
 
             <button
               type="submit"
@@ -232,7 +232,7 @@ function UsersList() {
       )}
 
       {editingUser && (
-        <Modal dark title={`Modifier ${editingUser.fullName}`} onClose={() => setEditingUser(null)}>
+        <Modal title={`Modifier ${editingUser.fullName}`} onClose={() => setEditingUser(null)}>
           <form onSubmit={handleEdit} className="space-y-4">
             <div>
               <label className={labelClass}>Nom complet</label>
@@ -262,7 +262,7 @@ function UsersList() {
               />
             </div>
 
-            {editError && <p className="text-red-400 text-sm">{editError}</p>}
+            {editError && <p className="text-red-600 dark:text-red-400 text-sm">{editError}</p>}
 
             <button
               type="submit"
