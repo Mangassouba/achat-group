@@ -21,11 +21,12 @@ function OrdersList() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Commandes</h1>
+        <h1 className="text-3xl font-bold text-white">Commandes</h1>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <SearchBar
+          dark
           value={search}
           onChange={(value) => {
             setSearch(value);
@@ -39,7 +40,7 @@ function OrdersList() {
             setStatus(e.target.value);
             setPage(1);
           }}
-          className="border rounded px-3 py-2"
+          className="bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
         >
           <option value="">Tous les statuts</option>
           {STATUSES.map((s) => (
@@ -50,9 +51,9 @@ function OrdersList() {
         </select>
       </div>
 
-      <div className={`bg-white rounded-lg shadow overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
+      <div className={`bg-gray-900 border border-gray-800 rounded-xl overflow-x-auto ${isFetching ? "opacity-60" : ""}`}>
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="bg-gray-800/50 text-left text-gray-400">
             <tr>
               <th className="p-3">Commande</th>
               <th className="p-3">Client</th>
@@ -62,7 +63,7 @@ function OrdersList() {
               <th className="p-3"></th>
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-gray-800">
             {isLoading && (
               <tr>
                 <td colSpan={6} className="p-4 text-center text-gray-500">
@@ -78,16 +79,16 @@ function OrdersList() {
               </tr>
             )}
             {data?.orders.map((order) => (
-              <tr key={order.id}>
-                <td className="p-3 font-medium">{order.orderNumber}</td>
-                <td className="p-3">{order.customerName}</td>
-                <td className="p-3 text-gray-500">{new Date(order.createdAt).toLocaleDateString("fr-FR")}</td>
-                <td className="p-3">{Number(order.total).toFixed(2)}€</td>
+              <tr key={order.id} className="hover:bg-gray-800/40">
+                <td className="p-3 font-medium text-white">{order.orderNumber}</td>
+                <td className="p-3 text-gray-200">{order.customerName}</td>
+                <td className="p-3 text-gray-400">{new Date(order.createdAt).toLocaleDateString("fr-FR")}</td>
+                <td className="p-3 text-gray-200">{Number(order.total).toFixed(2)}€</td>
                 <td className="p-3">
-                  <StatusBadge status={order.status} />
+                  <StatusBadge dark status={order.status} />
                 </td>
                 <td className="p-3">
-                  <Link to={`/admin/commandes/${order.id}`} className="text-blue-600 hover:underline">
+                  <Link to={`/admin/commandes/${order.id}`} className="text-emerald-400 hover:underline">
                     Voir
                   </Link>
                 </td>
@@ -97,7 +98,7 @@ function OrdersList() {
         </table>
       </div>
 
-      {data?.meta && <Pagination page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />}
+      {data?.meta && <Pagination dark page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />}
     </div>
   );
 }

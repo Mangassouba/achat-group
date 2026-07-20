@@ -16,54 +16,54 @@ function OrderDetail() {
 
   return (
     <div className="max-w-3xl">
-      <Link to="/admin/commandes" className="text-blue-600 text-sm mb-4 inline-block">
+      <Link to="/admin/commandes" className="text-emerald-400 text-sm mb-4 inline-block">
         ← Retour aux commandes
       </Link>
 
-      <div className="bg-white rounded-lg shadow p-6 mb-6">
+      <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6">
         <div className="flex justify-between items-start mb-6">
           <div>
-            <h1 className="text-2xl font-bold">{order.orderNumber}</h1>
+            <h1 className="text-2xl font-bold text-white">{order.orderNumber}</h1>
             <p className="text-sm text-gray-500">{new Date(order.createdAt).toLocaleString("fr-FR")}</p>
           </div>
-          <StatusBadge status={order.status} />
+          <StatusBadge dark status={order.status} />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6 text-sm">
           <div>
-            <h3 className="font-semibold text-gray-700 mb-1">Client</h3>
-            <p>{order.customerName}</p>
-            <p>{order.customerPhone}</p>
-            {order.customerEmail && <p>{order.customerEmail}</p>}
+            <h3 className="font-semibold text-gray-300 mb-1">Client</h3>
+            <p className="text-gray-400">{order.customerName}</p>
+            <p className="text-gray-400">{order.customerPhone}</p>
+            {order.customerEmail && <p className="text-gray-400">{order.customerEmail}</p>}
           </div>
           <div>
-            <h3 className="font-semibold text-gray-700 mb-1">Livraison</h3>
-            <p>{order.deliveryAddress}</p>
+            <h3 className="font-semibold text-gray-300 mb-1">Livraison</h3>
+            <p className="text-gray-400">{order.deliveryAddress}</p>
           </div>
         </div>
 
-        <div className="border rounded-lg divide-y mb-6">
+        <div className="border border-gray-800 rounded-lg divide-y divide-gray-800 mb-6">
           {order.items?.map((item) => (
-            <div key={item.id} className="flex justify-between p-3 text-sm">
+            <div key={item.id} className="flex justify-between p-3 text-sm text-gray-300">
               <span>
                 {item.productName} × {item.quantity}
               </span>
               <span>{Number(item.lineTotal).toFixed(2)}€</span>
             </div>
           ))}
-          <div className="flex justify-between p-3 font-bold">
+          <div className="flex justify-between p-3 font-bold text-white">
             <span>Total</span>
-            <span className="text-blue-600">{Number(order.total).toFixed(2)}€</span>
+            <span className="text-emerald-400">{Number(order.total).toFixed(2)}€</span>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <label className="text-sm font-medium text-gray-700">Changer le statut :</label>
+          <label className="text-sm font-medium text-gray-300">Changer le statut :</label>
           <select
             value={order.status}
             disabled={updating}
             onChange={(e) => updateStatus({ id: order.id, status: e.target.value })}
-            className="border rounded px-3 py-2"
+            className="bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
             {STATUSES.map((s) => (
               <option key={s} value={s}>

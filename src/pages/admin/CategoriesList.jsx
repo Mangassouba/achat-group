@@ -8,6 +8,9 @@ import {
 } from "../../features/categories/categoriesApiSlice.js";
 import SearchBar from "../../components/ui/SearchBar.jsx";
 
+const inputClass =
+  "bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
+
 const emptyForm = { name: "", description: "", icon: "" };
 
 function CategoriesList() {
@@ -68,20 +71,20 @@ function CategoriesList() {
   return (
     <div>
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Catégories</h1>
+        <h1 className="text-3xl font-bold text-white">Catégories</h1>
         <button
           onClick={startCreate}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700"
+          className="bg-emerald-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-emerald-500"
         >
           <Plus size={18} /> Nouvelle catégorie
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow p-6 mb-6 space-y-4">
+        <form onSubmit={handleSubmit} className="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6 space-y-4">
           <div className="flex justify-between items-center">
-            <h2 className="font-semibold">{editingId ? "Modifier la catégorie" : "Nouvelle catégorie"}</h2>
-            <button type="button" onClick={() => setShowForm(false)}>
+            <h2 className="font-semibold text-white">{editingId ? "Modifier la catégorie" : "Nouvelle catégorie"}</h2>
+            <button type="button" onClick={() => setShowForm(false)} className="text-gray-500 hover:text-gray-300">
               <X size={18} />
             </button>
           </div>
@@ -91,35 +94,35 @@ function CategoriesList() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               required
-              className="border rounded px-3 py-2"
+              className={inputClass}
             />
             <input
               placeholder="Icône (emoji)"
               value={form.icon}
               onChange={(e) => setForm({ ...form, icon: e.target.value })}
-              className="border rounded px-3 py-2"
+              className={inputClass}
             />
             <input
               placeholder="Description"
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              className="border rounded px-3 py-2"
+              className={inputClass}
             />
           </div>
-          {error && <p className="text-red-600 text-sm">{error}</p>}
-          <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+          {error && <p className="text-red-400 text-sm">{error}</p>}
+          <button type="submit" className="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-500">
             Enregistrer
           </button>
         </form>
       )}
 
       <div className="mb-6 max-w-sm">
-        <SearchBar value={search} onChange={setSearch} placeholder="Rechercher une catégorie…" />
+        <SearchBar dark value={search} onChange={setSearch} placeholder="Rechercher une catégorie…" />
       </div>
 
-      <div className="bg-white rounded-lg shadow overflow-x-auto">
+      <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="bg-gray-800/50 text-left text-gray-400">
             <tr>
               <th className="p-3">Nom</th>
               <th className="p-3">Description</th>
@@ -127,7 +130,7 @@ function CategoriesList() {
               <th className="p-3"></th>
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-gray-800">
             {isLoading && (
               <tr>
                 <td colSpan={4} className="p-4 text-center text-gray-500">
@@ -143,18 +146,18 @@ function CategoriesList() {
               </tr>
             )}
             {filteredCategories.map((cat) => (
-              <tr key={cat.id}>
-                <td className="p-3 font-medium">
+              <tr key={cat.id} className="hover:bg-gray-800/40">
+                <td className="p-3 font-medium text-white">
                   {cat.icon ? `${cat.icon} ` : ""}
                   {cat.name}
                 </td>
-                <td className="p-3 text-gray-500">{cat.description || "-"}</td>
-                <td className="p-3">{cat.products?.length ?? "-"}</td>
-                <td className="p-3 flex gap-2">
-                  <button onClick={() => startEdit(cat)} className="text-blue-600 hover:underline flex items-center gap-1">
+                <td className="p-3 text-gray-400">{cat.description || "-"}</td>
+                <td className="p-3 text-gray-400">{cat.products?.length ?? "-"}</td>
+                <td className="p-3 flex gap-3">
+                  <button onClick={() => startEdit(cat)} className="text-emerald-400 hover:underline flex items-center gap-1">
                     <Pencil size={14} /> Modifier
                   </button>
-                  <button onClick={() => handleDelete(cat.id)} className="text-red-500 hover:underline flex items-center gap-1">
+                  <button onClick={() => handleDelete(cat.id)} className="text-red-400 hover:underline flex items-center gap-1">
                     <Trash2 size={14} /> Supprimer
                   </button>
                 </td>
