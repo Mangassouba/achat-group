@@ -15,6 +15,13 @@ export const authApiSlice = apiSlice.injectEndpoints({
       query: () => "/auth/me",
       providesTags: ["Me"],
     }),
+    updateProfile: builder.mutation({
+      query: (body) => ({ url: "/auth/me", method: "PUT", body }),
+      invalidatesTags: ["Me"],
+    }),
+    changePassword: builder.mutation({
+      query: (body) => ({ url: "/auth/me/password", method: "PATCH", body }),
+    }),
   }),
 });
 
@@ -24,4 +31,6 @@ export const {
   useRefreshSessionMutation,
   useGetMeQuery,
   useLazyGetMeQuery,
+  useUpdateProfileMutation,
+  useChangePasswordMutation,
 } = authApiSlice;

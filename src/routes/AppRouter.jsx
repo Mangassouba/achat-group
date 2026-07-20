@@ -19,6 +19,7 @@ import OrdersList from "../pages/admin/OrdersList.jsx";
 import OrderDetail from "../pages/admin/OrderDetail.jsx";
 import UsersList from "../pages/admin/UsersList.jsx";
 import DeliveriesList from "../pages/admin/DeliveriesList.jsx";
+import Profile from "../pages/admin/Profile.jsx";
 
 function AppRouter() {
   return (
@@ -43,6 +44,7 @@ function AppRouter() {
             <Route path="commandes/:id" element={<OrderDetail />} />
             <Route path="utilisateurs" element={<UsersList />} />
             <Route path="livraisons" element={<DeliveriesList />} />
+            <Route path="profil" element={<Profile />} />
           </Route>
         </Route>
 

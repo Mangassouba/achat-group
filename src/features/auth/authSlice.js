@@ -15,6 +15,11 @@ const authSlice = createSlice({
       state.accessToken = action.payload.accessToken;
       state.status = "ready";
     },
+    updateUserProfile(state, action) {
+      if (state.user) {
+        state.user = { ...state.user, ...action.payload };
+      }
+    },
     logoutLocal(state) {
       state.user = null;
       state.accessToken = null;
@@ -26,7 +31,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { setCredentials, logoutLocal, setAuthStatus } = authSlice.actions;
+export const { setCredentials, updateUserProfile, logoutLocal, setAuthStatus } = authSlice.actions;
 export default authSlice.reducer;
 
 export const selectCurrentUser = (state) => state.auth.user;

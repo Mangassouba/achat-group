@@ -1,6 +1,6 @@
 import { NavLink, Outlet, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { LayoutDashboard, Package, Tags, ShoppingBag, Users, Truck, ArrowLeft, LogOut, Sun, Moon } from "lucide-react";
+import { LayoutDashboard, Package, Tags, ShoppingBag, Users, Truck, ArrowLeft, LogOut, Sun, Moon, Settings } from "lucide-react";
 import { selectCurrentUser, logoutLocal } from "../../features/auth/authSlice.js";
 import { useLogoutMutation } from "../../features/auth/authApiSlice.js";
 import { selectThemeMode, toggleTheme } from "../../features/theme/themeSlice.js";
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { to: "/admin/commandes", label: "Commandes", icon: ShoppingBag },
   { to: "/admin/utilisateurs", label: "Utilisateurs", icon: Users },
   { to: "/admin/livraisons", label: "Livraisons", icon: Truck },
+  { to: "/admin/profil", label: "Mon profil", icon: Settings },
 ];
 
 function AdminLayout() {
@@ -85,12 +86,12 @@ function AdminLayout() {
             >
               {themeMode === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <div className="flex items-center gap-3">
+            <Link to="/admin/profil" className="flex items-center gap-3 hover:opacity-80">
               <span className="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center text-xs font-semibold text-gray-700 dark:text-white">
                 {user?.fullName?.[0]?.toUpperCase() || "?"}
               </span>
               <span className="text-sm text-gray-700 dark:text-gray-300">{user?.fullName}</span>
-            </div>
+            </Link>
           </header>
           <main className="flex-1 p-6">
             <Outlet />
