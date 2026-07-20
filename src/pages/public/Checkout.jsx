@@ -46,7 +46,7 @@ function Checkout() {
     return (
       <div className="text-center py-16">
         <p className="text-gray-600 mb-4">Votre panier est vide.</p>
-        <Link to="/produits" className="text-blue-600">
+        <Link to="/produits" className="text-green-700">
           → Voir les produits
         </Link>
       </div>
@@ -112,7 +112,7 @@ function Checkout() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-60"
+            className="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition disabled:opacity-60"
           >
             {isLoading ? "Validation en cours…" : "Confirmer la commande"}
           </button>
@@ -133,7 +133,7 @@ function Checkout() {
             </ul>
             <div className="flex justify-between text-xl font-bold border-t pt-4">
               <span>Total</span>
-              <span className="text-blue-600">{total.toFixed(2)}€</span>
+              <span className="text-green-700">{total.toFixed(2)}€</span>
             </div>
           </div>
         </div>

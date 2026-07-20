@@ -10,7 +10,7 @@ function CategoryFilter({ value, onChange }) {
         <li>
           <button
             onClick={() => onChange("")}
-            className={`w-full text-left px-2 py-1 rounded ${!value ? "bg-blue-600 text-white" : "hover:bg-gray-100"}`}
+            className={`w-full text-left px-2 py-1 rounded ${!value ? "bg-green-700 text-white" : "hover:bg-gray-100"}`}
           >
             Toutes
           </button>
@@ -20,7 +20,7 @@ function CategoryFilter({ value, onChange }) {
           <li key={cat.id}>
             <button
               onClick={() => onChange(cat.id)}
-              className={`w-full text-left px-2 py-1 rounded ${value === cat.id ? "bg-blue-600 text-white" : "hover:bg-gray-100"}`}
+              className={`w-full text-left px-2 py-1 rounded ${value === cat.id ? "bg-green-700 text-white" : "hover:bg-gray-100"}`}
             >
               {cat.icon ? `${cat.icon} ` : ""}
               {cat.name}

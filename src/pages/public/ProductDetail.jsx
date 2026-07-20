@@ -22,7 +22,7 @@ function ProductDetail() {
     return (
       <div className="text-center py-16">
         <p className="text-gray-600 mb-4">Ce produit est introuvable.</p>
-        <Link to="/produits" className="text-blue-600">
+        <Link to="/produits" className="text-green-700">
           ← Retour au catalogue
         </Link>
       </div>
@@ -53,7 +53,7 @@ function ProductDetail() {
   return (
     <div className="w-[90%] max-w-6xl mx-auto py-8">
       <nav className="text-sm text-gray-500 mb-6">
-        <Link to="/produits" className="hover:text-blue-600">
+        <Link to="/produits" className="hover:text-green-700">
           Catalogue
         </Link>{" "}
         / {product.category?.name} / <span className="text-gray-800">{product.name}</span>
@@ -71,7 +71,7 @@ function ProductDetail() {
                   key={img.id ?? index}
                   onClick={() => setActiveImage(index)}
                   className={`w-16 h-16 rounded border-2 overflow-hidden ${
-                    index === activeImage ? "border-blue-600" : "border-transparent"
+                    index === activeImage ? "border-green-700" : "border-transparent"
                   }`}
                 >
                   <img src={img.url} alt="" className="w-full h-full object-cover" />
@@ -86,7 +86,7 @@ function ProductDetail() {
           <p className="text-gray-600 mb-6 whitespace-pre-line">{product.description}</p>
 
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-3xl font-bold text-blue-600">{price.toFixed(2)}€</span>
+            <span className="text-3xl font-bold text-green-700">{price.toFixed(2)}€</span>
             {hasDiscount && <span className="text-gray-400 line-through text-xl">{Number(product.price).toFixed(2)}€</span>}
           </div>
 
@@ -104,7 +104,7 @@ function ProductDetail() {
           <button
             onClick={handleAddToCart}
             disabled={outOfStock}
-            className="bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="bg-green-700 text-white py-3 rounded-lg hover:bg-green-800 transition font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             <ShoppingCart size={20} /> {added ? "Ajouté !" : "Ajouter au panier"}
           </button>

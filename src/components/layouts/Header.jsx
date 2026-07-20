@@ -24,14 +24,14 @@ function Header() {
     }
   }
 
-  const navLinkClass = ({ isActive }) => (isActive ? "text-blue-600" : "hover:text-blue-600");
+  const navLinkClass = ({ isActive }) => (isActive ? "text-green-700" : "hover:text-green-700");
 
   return (
     <header className="w-full border-b bg-white sticky top-0 z-20 shadow-sm">
       <div className="flex justify-between items-center w-[90%] max-w-6xl mx-auto py-3">
         <Link to="/" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
           <img src="/logo.png" alt="Achat Group" className="h-12 w-12 object-contain" />
-          <span className="text-xl font-bold text-blue-600 hidden sm:inline">Achat Group</span>
+          <span className="text-xl font-bold text-green-700 hidden sm:inline">Achat Group</span>
         </Link>
 
         <nav className="hidden md:flex gap-6 text-gray-700 font-medium">
@@ -42,17 +42,17 @@ function Header() {
             Catalogue
           </NavLink>
           {isAdmin && (
-            <NavLink to="/admin" className="flex items-center gap-1 hover:text-blue-600">
+            <NavLink to="/admin" className="flex items-center gap-1 hover:text-green-700">
               <LayoutDashboard size={16} /> Admin
             </NavLink>
           )}
         </nav>
 
         <div className="flex gap-3 items-center">
-          <Link to="/panier" className="relative bg-blue-500 p-2 rounded text-white hover:bg-blue-600" aria-label="Panier">
+          <Link to="/panier" className="relative bg-green-700 p-2 rounded text-white hover:bg-green-800" aria-label="Panier">
             <ShoppingCart size={20} />
             {cartCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-yellow-400 text-gray-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+              <span className="absolute -top-2 -right-2 bg-amber-500 text-gray-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
                 {cartCount}
               </span>
             )}
@@ -87,12 +87,12 @@ function Header() {
             <div className="py-2">Catalogue</div>
           </NavLink>
           {isAdmin && (
-            <NavLink to="/admin" className="flex items-center gap-1 hover:text-blue-600 py-2" onClick={() => setMenuOpen(false)}>
+            <NavLink to="/admin" className="flex items-center gap-1 hover:text-green-700 py-2" onClick={() => setMenuOpen(false)}>
               <LayoutDashboard size={16} /> Admin
             </NavLink>
           )}
           {isAdmin && (
-            <button onClick={handleLogout} className="flex items-center gap-2 py-2 text-left hover:text-blue-600">
+            <button onClick={handleLogout} className="flex items-center gap-2 py-2 text-left hover:text-green-700">
               <LogOut size={16} /> Déconnexion
             </button>
           )}

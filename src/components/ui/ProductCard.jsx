@@ -36,7 +36,7 @@ function ProductCard({ product }) {
         <p className="text-gray-600 mb-4 line-clamp-2 flex-1">{product.description}</p>
         <div className="flex justify-between items-center mb-4">
           <div className="flex gap-3 items-center">
-            <span className="text-2xl font-bold text-blue-600">{price.toFixed(2)}€</span>
+            <span className="text-2xl font-bold text-green-700">{price.toFixed(2)}€</span>
             {hasDiscount && <span className="text-gray-400 line-through">{Number(product.price).toFixed(2)}€</span>}
           </div>
           {outOfStock ? (
@@ -48,7 +48,7 @@ function ProductCard({ product }) {
         <button
           onClick={handleAddToCart}
           disabled={outOfStock}
-          className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-800 transition font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           <ShoppingCart size={18} /> Ajouter au panier
         </button>

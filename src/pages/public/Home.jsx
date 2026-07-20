@@ -46,7 +46,7 @@ function Home() {
                 <li key={cat.id}>
                   <button
                     onClick={() => navigate(`/produits?categoryId=${cat.id}`)}
-                    className="w-full text-left hover:bg-blue-50 p-2 rounded cursor-pointer"
+                    className="w-full text-left hover:bg-green-50 p-2 rounded cursor-pointer"
                   >
                     {cat.icon ? `${cat.icon} ` : ""}
                     {cat.name}
@@ -74,29 +74,29 @@ function Home() {
 
           <div className="flex flex-wrap justify-center gap-8 p-4">
             <div className="text-center w-72 p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition">
-              <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl font-bold text-blue-600">1</span>
+              <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl font-bold text-amber-700">1</span>
               </div>
               <h2 className="text-2xl font-semibold text-gray-800 mb-3">Recherchez</h2>
-              <h3 className="text-xl font-medium text-blue-600 mb-3">Votre produit</h3>
+              <h3 className="text-xl font-medium text-amber-700 mb-3">Votre produit</h3>
               <p className="text-gray-600">Parcourez le catalogue et trouvez ce qu'il vous faut.</p>
             </div>
 
             <div className="text-center w-72 p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition">
               <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl font-bold text-green-600">2</span>
+                <span className="text-3xl font-bold text-green-700">2</span>
               </div>
               <h2 className="text-2xl font-semibold text-gray-800 mb-3">Commandez</h2>
-              <h3 className="text-xl font-medium text-green-600 mb-3">En ligne</h3>
+              <h3 className="text-xl font-medium text-green-700 mb-3">En ligne</h3>
               <p className="text-gray-600">Ajoutez vos produits au panier et validez votre commande.</p>
             </div>
 
             <div className="text-center w-72 p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition">
-              <div className="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl font-bold text-purple-600">3</span>
+              <div className="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl font-bold text-orange-700">3</span>
               </div>
               <h2 className="text-2xl font-semibold text-gray-800 mb-3">Recevez</h2>
-              <h3 className="text-xl font-medium text-purple-600 mb-3">Chez vous</h3>
+              <h3 className="text-xl font-medium text-orange-700 mb-3">Chez vous</h3>
               <p className="text-gray-600">Livraison rapide ou retrait, selon votre choix.</p>
             </div>
           </div>

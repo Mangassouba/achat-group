@@ -18,7 +18,7 @@ function Panier() {
         {cartItems.length === 0 ? (
           <div className="bg-white rounded-lg p-12 text-center">
             <p className="text-gray-600">Votre panier est vide</p>
-            <Link to="/produits" className="text-blue-600 mt-4 inline-block">
+            <Link to="/produits" className="text-green-700 mt-4 inline-block">
               → Voir les produits
             </Link>
           </div>
@@ -30,7 +30,7 @@ function Panier() {
                   <img src={item.image} alt={item.name} className="w-24 h-24 object-cover rounded" />
                   <div className="flex-1">
                     <h3 className="font-semibold">{item.name}</h3>
-                    <p className="text-blue-600 font-bold">{item.price.toFixed(2)}€</p>
+                    <p className="text-green-700 font-bold">{item.price.toFixed(2)}€</p>
                     <div className="flex gap-4 mt-2 items-center">
                       <QuantityStepper
                         quantity={item.quantity}
@@ -57,11 +57,11 @@ function Panier() {
                 <h2 className="text-xl font-bold mb-4">Total</h2>
                 <div className="flex justify-between text-2xl font-bold">
                   <span>Total :</span>
-                  <span className="text-blue-600">{total.toFixed(2)}€</span>
+                  <span className="text-green-700">{total.toFixed(2)}€</span>
                 </div>
                 <button
                   onClick={() => navigate("/commande")}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold mt-4 hover:bg-blue-700 transition"
+                  className="w-full bg-green-700 text-white py-3 rounded-lg font-semibold mt-4 hover:bg-green-800 transition"
                 >
                   Commander
                 </button>

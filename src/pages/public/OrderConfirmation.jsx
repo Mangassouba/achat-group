@@ -20,7 +20,7 @@ function OrderConfirmation() {
     return (
       <div className="text-center py-16">
         <p className="text-gray-600 mb-4">Commande introuvable.</p>
-        <Link to="/" className="text-blue-600">
+        <Link to="/" className="text-green-700">
           ← Retour à l'accueil
         </Link>
       </div>
@@ -51,7 +51,7 @@ function OrderConfirmation() {
           ))}
           <div className="flex justify-between p-3 font-bold">
             <span>Total</span>
-            <span className="text-blue-600">{Number(order.total).toFixed(2)}€</span>
+            <span className="text-green-700">{Number(order.total).toFixed(2)}€</span>
           </div>
         </div>
 
@@ -65,7 +65,7 @@ function OrderConfirmation() {
         </button>
 
         <div>
-          <Link to="/produits" className="inline-block mt-6 text-blue-600 hover:underline">
+          <Link to="/produits" className="inline-block mt-6 text-green-700 hover:underline">
             ← Continuer mes achats
           </Link>
         </div>
