@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash2, ArrowUpCircle, ArrowDownCircle } from "lucide-react";
 import {
   useCreateProductMutation,
   useUpdateProductMutation,
@@ -7,11 +7,103 @@ import {
   useRemoveProductImageMutation,
 } from "../../features/products/productsApiSlice.js";
 import { useGetCategoriesQuery } from "../../features/categories/categoriesApiSlice.js";
+import {
+  useGetStockMovementsQuery,
+  useCreateStockMovementMutation,
+} from "../../features/stockMovements/stockMovementsApiSlice.js";
 import Modal from "../../components/ui/Modal.jsx";
 
 const inputClass =
   "w-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
 const labelClass = "block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1";
+
+function StockMovements({ productId, onStockChange }) {
+  const { data } = useGetStockMovementsQuery({ productId, limit: 10 });
+  const [createMovement, { isLoading: saving }] = useCreateStockMovementMutation();
+  const [form, setForm] = useState({ type: "OUT", quantity: "", reason: "" });
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    try {
+      const { stock } = await createMovement({
+        productId,
+        type: form.type,
+        quantity: Number(form.quantity),
+        reason: form.reason,
+      }).unwrap();
+      onStockChange(stock);
+      setForm({ type: "OUT", quantity: "", reason: "" });
+    } catch (err) {
+      setError(err?.data?.message || "Erreur lors de l'enregistrement du mouvement.");
+    }
+  }
+
+  return (
+    <div>
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-4">
+        <select
+          value={form.type}
+          onChange={(e) => setForm((prev) => ({ ...prev, type: e.target.value }))}
+          className={inputClass}
+        >
+          <option value="IN">Entrée</option>
+          <option value="OUT">Sortie</option>
+        </select>
+        <input
+          type="number"
+          min="1"
+          placeholder="Quantité"
+          value={form.quantity}
+          onChange={(e) => setForm((prev) => ({ ...prev, quantity: e.target.value }))}
+          required
+          className={inputClass}
+        />
+        <input
+          type="text"
+          placeholder="Raison (ex : réapprovisionnement)"
+          value={form.reason}
+          onChange={(e) => setForm((prev) => ({ ...prev, reason: e.target.value }))}
+          required
+          className={`sm:col-span-1 ${inputClass}`}
+        />
+        <button
+          type="submit"
+          disabled={saving}
+          className="bg-emerald-600 text-white rounded-lg px-3 py-2 text-sm font-medium hover:bg-emerald-500 disabled:opacity-60"
+        >
+          Enregistrer
+        </button>
+      </form>
+
+      {error && <p className="text-red-600 dark:text-red-400 text-sm mb-3">{error}</p>}
+
+      <ul className="space-y-2 max-h-56 overflow-y-auto">
+        {!data?.movements.length && <li className="text-sm text-gray-500 dark:text-gray-400">Aucun mouvement enregistré.</li>}
+        {data?.movements.map((m) => (
+          <li key={m.id} className="flex items-start gap-2 text-sm border-b border-gray-100 dark:border-gray-800 pb-2">
+            {m.type === "IN" ? (
+              <ArrowUpCircle size={16} className="text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
+            ) : (
+              <ArrowDownCircle size={16} className="text-red-500 dark:text-red-400 mt-0.5 shrink-0" />
+            )}
+            <div className="flex-1">
+              <p className="text-gray-900 dark:text-white">
+                {m.type === "IN" ? "+" : "-"}
+                {m.quantity} — {m.reason}
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                {m.previousStock} → {m.newStock} · {new Date(m.createdAt).toLocaleString("fr-FR")}
+                {m.createdBy?.fullName ? ` · ${m.createdBy.fullName}` : ""}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function toFormState(product) {
   return {
@@ -117,7 +209,13 @@ function ProductFormModal({ product, onClose }) {
           </div>
           <div>
             <label className={labelClass}>Stock</label>
-            <input type="number" name="stock" value={form.stock} onChange={handleChange} required className={inputClass} />
+            {isEdit ? (
+              <div className={`${inputClass} bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400`}>
+                {currentProduct.stock} (voir mouvements ci-dessous)
+              </div>
+            ) : (
+              <input type="number" name="stock" value={form.stock} onChange={handleChange} required className={inputClass} />
+            )}
           </div>
           <div>
             <label className={labelClass}>Seuil de stock faible</label>
@@ -159,6 +257,16 @@ function ProductFormModal({ product, onClose }) {
           {isEdit ? "Enregistrer les modifications" : "Créer le produit"}
         </button>
       </form>
+
+      {isEdit && (
+        <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+          <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Mouvement de stock</h3>
+          <StockMovements
+            productId={currentProduct.id}
+            onStockChange={(stock) => setCurrentProduct((prev) => ({ ...prev, stock }))}
+          />
+        </div>
+      )}
 
       {isEdit && (
         <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
