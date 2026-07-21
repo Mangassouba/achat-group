@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PublicLayout from "../components/layouts/PublicLayout.jsx";
 import AdminLayout from "../components/layouts/AdminLayout.jsx";
+import LivreurLayout from "../components/layouts/LivreurLayout.jsx";
 import AdminRoute from "./AdminRoute.jsx";
+import LivreurRoute from "./LivreurRoute.jsx";
 
 import Home from "../pages/public/Home.jsx";
 import Catalogue from "../pages/public/Catalogue.jsx";
@@ -20,6 +22,7 @@ import OrderDetail from "../pages/admin/OrderDetail.jsx";
 import UsersList from "../pages/admin/UsersList.jsx";
 import DeliveriesList from "../pages/admin/DeliveriesList.jsx";
 import Profile from "../pages/admin/Profile.jsx";
+import MyDeliveries from "../pages/livreur/MyDeliveries.jsx";
 
 function AppRouter() {
   return (
@@ -44,6 +47,13 @@ function AppRouter() {
             <Route path="commandes/:id" element={<OrderDetail />} />
             <Route path="utilisateurs" element={<UsersList />} />
             <Route path="livraisons" element={<DeliveriesList />} />
+            <Route path="profil" element={<Profile />} />
+          </Route>
+        </Route>
+
+        <Route element={<LivreurRoute />}>
+          <Route path="/livreur" element={<LivreurLayout />}>
+            <Route index element={<MyDeliveries />} />
             <Route path="profil" element={<Profile />} />
           </Route>
         </Route>
