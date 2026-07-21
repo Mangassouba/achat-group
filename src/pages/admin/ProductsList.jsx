@@ -92,7 +92,9 @@ function ProductsList() {
             <tr>
               <th className="p-3">Produit</th>
               <th className="p-3">Catégorie</th>
+              <th className="p-3">Prix d'achat</th>
               <th className="p-3">Prix</th>
+              <th className="p-3">Marge</th>
               <th className="p-3">Stock</th>
               <th className="p-3">Ventes</th>
               <th className="p-3"></th>
@@ -101,55 +103,74 @@ function ProductsList() {
           <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
             {isLoading && (
               <tr>
-                <td colSpan={6} className="p-4 text-center text-gray-500">
+                <td colSpan={8} className="p-4 text-center text-gray-500">
                   Chargement…
                 </td>
               </tr>
             )}
             {!isLoading && !data?.products.length && (
               <tr>
-                <td colSpan={6} className="p-4 text-center text-gray-500">
+                <td colSpan={8} className="p-4 text-center text-gray-500">
                   Aucun produit ne correspond à ces critères.
                 </td>
               </tr>
             )}
-            {data?.products.map((product) => (
-              <tr key={product.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
-                <td className="p-3 flex items-center gap-3">
-                  <img
-                    src={product.images?.[0]?.url || "https://placehold.co/48x48"}
-                    alt=""
-                    className="w-10 h-10 rounded object-cover"
-                  />
-                  <span className="font-medium text-gray-900 dark:text-white">{product.name}</span>
-                </td>
-                <td className="p-3 text-gray-500 dark:text-gray-400">{product.category?.name}</td>
-                <td className="p-3 text-gray-700 dark:text-gray-200">
-                  {Number(product.discountPrice ?? product.price).toFixed(2)}€
-                  {product.discountPrice != null && (
-                    <span className="text-gray-400 dark:text-gray-500 line-through ml-2">{Number(product.price).toFixed(2)}€</span>
-                  )}
-                </td>
-                <td className="p-3">
-                  <span className={product.stock <= 0 ? "text-red-600 dark:text-red-400 font-semibold" : "text-gray-700 dark:text-gray-200"}>{product.stock}</span>
-                </td>
-                <td className="p-3 text-gray-500 dark:text-gray-400">{product.salesCount}</td>
-                <td className="p-3 flex gap-3">
-                  <button
-                    onClick={() => setModalProduct(product)}
-                    className="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
-                  >
-                    <Pencil size={14} /> Modifier
-                  </button>
-                  <button
-                    onClick={() => handleDelete(product.id)}
-                    className="text-red-600 dark:text-red-400 hover:underline flex items-center gap-1"
-                  >
-                    <Trash2 size={14} /> Supprimer
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {data?.products.map((product) => {
+              const sellPrice = Number(product.discountPrice ?? product.price);
+              const costPrice = product.costPrice != null ? Number(product.costPrice) : null;
+              const margin = costPrice != null ? sellPrice - costPrice : null;
+              const marginPercent = margin != null && sellPrice > 0 ? (margin / sellPrice) * 100 : null;
+
+              return (
+                <tr key={product.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
+                  <td className="p-3 flex items-center gap-3">
+                    <img
+                      src={product.images?.[0]?.url || "https://placehold.co/48x48"}
+                      alt=""
+                      className="w-10 h-10 rounded object-cover"
+                    />
+                    <span className="font-medium text-gray-900 dark:text-white">{product.name}</span>
+                  </td>
+                  <td className="p-3 text-gray-500 dark:text-gray-400">{product.category?.name}</td>
+                  <td className="p-3 text-gray-700 dark:text-gray-200">
+                    {costPrice != null ? `${costPrice.toFixed(2)}€` : "-"}
+                  </td>
+                  <td className="p-3 text-gray-700 dark:text-gray-200">
+                    {sellPrice.toFixed(2)}€
+                    {product.discountPrice != null && (
+                      <span className="text-gray-400 dark:text-gray-500 line-through ml-2">{Number(product.price).toFixed(2)}€</span>
+                    )}
+                  </td>
+                  <td className="p-3">
+                    {margin != null ? (
+                      <span className={margin >= 0 ? "text-emerald-600 dark:text-emerald-400 font-medium" : "text-red-600 dark:text-red-400 font-medium"}>
+                        {margin.toFixed(2)}€ ({marginPercent.toFixed(0)}%)
+                      </span>
+                    ) : (
+                      <span className="text-gray-400 dark:text-gray-500">-</span>
+                    )}
+                  </td>
+                  <td className="p-3">
+                    <span className={product.stock <= 0 ? "text-red-600 dark:text-red-400 font-semibold" : "text-gray-700 dark:text-gray-200"}>{product.stock}</span>
+                  </td>
+                  <td className="p-3 text-gray-500 dark:text-gray-400">{product.salesCount}</td>
+                  <td className="p-3 flex gap-3">
+                    <button
+                      onClick={() => setModalProduct(product)}
+                      className="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                    >
+                      <Pencil size={14} /> Modifier
+                    </button>
+                    <button
+                      onClick={() => handleDelete(product.id)}
+                      className="text-red-600 dark:text-red-400 hover:underline flex items-center gap-1"
+                    >
+                      <Trash2 size={14} /> Supprimer
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
