@@ -49,6 +49,8 @@ function NotificationBell() {
       navigate(`/admin/commandes/${notification.orderId}`);
     } else if (notification.type === "DELIVERY_ASSIGNED") {
       navigate("/livreur");
+    } else if (notification.type === "LOW_STOCK") {
+      navigate("/admin/produits");
     }
   }
 

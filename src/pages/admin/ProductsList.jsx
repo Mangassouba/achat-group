@@ -151,7 +151,22 @@ function ProductsList() {
                     )}
                   </td>
                   <td className="p-3">
-                    <span className={product.stock <= 0 ? "text-red-600 dark:text-red-400 font-semibold" : "text-gray-700 dark:text-gray-200"}>{product.stock}</span>
+                    <span
+                      className={
+                        product.stock <= 0
+                          ? "text-red-600 dark:text-red-400 font-semibold"
+                          : product.stock <= product.lowStockThreshold
+                          ? "text-amber-600 dark:text-amber-400 font-semibold"
+                          : "text-gray-700 dark:text-gray-200"
+                      }
+                    >
+                      {product.stock}
+                    </span>
+                    {product.stock > 0 && product.stock <= product.lowStockThreshold && (
+                      <span className="ml-2 text-[11px] font-medium bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400 px-1.5 py-0.5 rounded-full">
+                        Faible
+                      </span>
+                    )}
                   </td>
                   <td className="p-3 text-gray-500 dark:text-gray-400">{product.salesCount}</td>
                   <td className="p-3 flex gap-3">

@@ -21,6 +21,7 @@ function toFormState(product) {
     price: product?.price ?? "",
     discountPrice: product?.discountPrice ?? "",
     stock: product?.stock ?? "",
+    lowStockThreshold: product?.lowStockThreshold ?? 5,
     categoryId: product?.categoryId ?? "",
     isFeatured: product?.isFeatured ?? false,
   };
@@ -55,6 +56,7 @@ function ProductFormModal({ product, onClose }) {
       price: Number(form.price),
       discountPrice: form.discountPrice === "" ? null : Number(form.discountPrice),
       stock: Number(form.stock),
+      lowStockThreshold: form.lowStockThreshold === "" ? 5 : Number(form.lowStockThreshold),
     };
 
     try {
@@ -108,7 +110,7 @@ function ProductFormModal({ product, onClose }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label className={labelClass}>Prix promo</label>
             <input type="number" step="0.01" name="discountPrice" value={form.discountPrice} onChange={handleChange} className={inputClass} />
@@ -116,6 +118,17 @@ function ProductFormModal({ product, onClose }) {
           <div>
             <label className={labelClass}>Stock</label>
             <input type="number" name="stock" value={form.stock} onChange={handleChange} required className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>Seuil de stock faible</label>
+            <input
+              type="number"
+              min="0"
+              name="lowStockThreshold"
+              value={form.lowStockThreshold}
+              onChange={handleChange}
+              className={inputClass}
+            />
           </div>
         </div>
 
