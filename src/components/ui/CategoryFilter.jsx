@@ -5,22 +5,26 @@ function CategoryFilter({ value, onChange }) {
 
   return (
     <div>
-      <h3 className="font-semibold mb-2">Catégories</h3>
+      <h3 className="font-semibold text-sm text-gray-700 mb-2">Catégories</h3>
       <ul className="space-y-1">
         <li>
           <button
             onClick={() => onChange("")}
-            className={`w-full text-left px-2 py-1 rounded ${!value ? "bg-green-700 text-white" : "hover:bg-gray-100"}`}
+            className={`w-full text-left px-3 py-1.5 rounded-lg text-sm transition ${
+              !value ? "bg-green-700 text-white font-medium" : "text-gray-600 hover:bg-gray-100"
+            }`}
           >
             Toutes
           </button>
         </li>
-        {isLoading && <li className="text-sm text-gray-400 px-2">Chargement…</li>}
+        {isLoading && <li className="text-sm text-gray-400 px-3">Chargement…</li>}
         {data?.categories.map((cat) => (
           <li key={cat.id}>
             <button
               onClick={() => onChange(cat.id)}
-              className={`w-full text-left px-2 py-1 rounded ${value === cat.id ? "bg-green-700 text-white" : "hover:bg-gray-100"}`}
+              className={`w-full text-left px-3 py-1.5 rounded-lg text-sm transition ${
+                value === cat.id ? "bg-green-700 text-white font-medium" : "text-gray-600 hover:bg-gray-100"
+              }`}
             >
               {cat.icon ? `${cat.icon} ` : ""}
               {cat.name}

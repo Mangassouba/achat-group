@@ -8,6 +8,7 @@ function ProductCard({ product }) {
   const image = product.images?.[0]?.url || "https://placehold.co/400x400?text=Produit";
   const price = Number(product.discountPrice ?? product.price);
   const hasDiscount = product.discountPrice != null;
+  const discountPercent = hasDiscount ? Math.round((1 - price / Number(product.price)) * 100) : 0;
   const outOfStock = product.stock <= 0;
 
   function handleAddToCart(e) {
@@ -25,32 +26,44 @@ function ProductCard({ product }) {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition flex flex-col">
-      <Link to={`/produits/${product.slug}`} className="flex justify-center items-center p-3">
-        <img src={image} alt={product.name} className="w-48 h-48 object-cover" />
+    <div className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-0.5 transition-all flex flex-col">
+      <Link to={`/produits/${product.slug}`} className="relative flex justify-center items-center p-4 bg-gray-50 overflow-hidden">
+        {hasDiscount && (
+          <span className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full z-10">
+            -{discountPercent}%
+          </span>
+        )}
+        {outOfStock && (
+          <div className="absolute inset-0 bg-white/70 flex items-center justify-center z-10">
+            <span className="bg-gray-800 text-white text-xs font-semibold px-3 py-1.5 rounded-full">Rupture de stock</span>
+          </div>
+        )}
+        <img
+          src={image}
+          alt={product.name}
+          className="w-40 h-40 object-cover transition-transform duration-300 group-hover:scale-105"
+        />
       </Link>
       <div className="p-4 flex flex-col flex-1">
         <Link to={`/produits/${product.slug}`}>
-          <h3 className="text-xl font-bold text-gray-800 mb-2 line-clamp-1">{product.name}</h3>
+          <h3 className="text-base font-bold text-gray-900 mb-1 line-clamp-1 group-hover:text-green-700 transition">
+            {product.name}
+          </h3>
         </Link>
-        <p className="text-gray-600 mb-4 line-clamp-2 flex-1">{product.description}</p>
+        <p className="text-sm text-gray-500 mb-3 line-clamp-2 flex-1">{product.description}</p>
         <div className="flex justify-between items-center mb-4">
-          <div className="flex gap-3 items-center">
-            <span className="text-2xl font-bold text-green-700">{price.toFixed(2)}€</span>
-            {hasDiscount && <span className="text-gray-400 line-through">{Number(product.price).toFixed(2)}€</span>}
+          <div className="flex gap-2 items-baseline">
+            <span className="text-xl font-bold text-green-700">{price.toFixed(2)}€</span>
+            {hasDiscount && <span className="text-sm text-gray-400 line-through">{Number(product.price).toFixed(2)}€</span>}
           </div>
-          {outOfStock ? (
-            <span className="text-red-500 text-sm font-semibold">Rupture</span>
-          ) : (
-            <span className="text-gray-500 text-sm">{product.stock} en stock</span>
-          )}
+          {!outOfStock && <span className="text-xs text-gray-500">{product.stock} en stock</span>}
         </div>
         <button
           onClick={handleAddToCart}
           disabled={outOfStock}
-          className="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-800 transition font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full bg-green-700 text-white py-2.5 rounded-lg hover:bg-green-800 transition font-semibold disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm"
         >
-          <ShoppingCart size={18} /> Ajouter au panier
+          <ShoppingCart size={16} /> Ajouter au panier
         </button>
       </div>
     </div>
