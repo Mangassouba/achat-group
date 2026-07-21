@@ -19,6 +19,7 @@ import {
 import { selectCurrentUser, logoutLocal } from "../../features/auth/authSlice.js";
 import { useLogoutMutation } from "../../features/auth/authApiSlice.js";
 import { selectThemeMode, toggleTheme } from "../../features/theme/themeSlice.js";
+import NotificationBell from "../ui/NotificationBell.jsx";
 
 const NAV_ITEMS = [
   { to: "/admin", label: "Tableau de bord", icon: LayoutDashboard, end: true },
@@ -120,6 +121,7 @@ function AdminLayout() {
             </button>
 
             <div className="flex items-center gap-3 sm:gap-4 ml-auto">
+              <NotificationBell />
               <button
                 onClick={() => dispatch(toggleTheme())}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"

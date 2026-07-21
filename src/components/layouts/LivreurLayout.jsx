@@ -5,6 +5,7 @@ import { Truck, ArrowLeft, LogOut, Sun, Moon, Settings, Menu, X } from "lucide-r
 import { selectCurrentUser, logoutLocal } from "../../features/auth/authSlice.js";
 import { useLogoutMutation } from "../../features/auth/authApiSlice.js";
 import { selectThemeMode, toggleTheme } from "../../features/theme/themeSlice.js";
+import NotificationBell from "../ui/NotificationBell.jsx";
 
 const NAV_ITEMS = [
   { to: "/livreur", label: "Mes livraisons", icon: Truck, end: true },
@@ -101,6 +102,7 @@ function LivreurLayout() {
             </button>
 
             <div className="flex items-center gap-3 sm:gap-4 ml-auto">
+              <NotificationBell />
               <button
                 onClick={() => dispatch(toggleTheme())}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
