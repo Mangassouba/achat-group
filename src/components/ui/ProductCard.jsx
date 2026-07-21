@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { ShoppingCart } from "lucide-react";
 import { addItem } from "../../features/cart/cartSlice.js";
+import { formatPrice } from "../../utils/currency.js";
 
 function ProductCard({ product }) {
   const dispatch = useDispatch();
@@ -53,8 +54,8 @@ function ProductCard({ product }) {
         <p className="text-sm text-gray-500 mb-3 line-clamp-2 flex-1">{product.description}</p>
         <div className="flex justify-between items-center mb-4">
           <div className="flex gap-2 items-baseline">
-            <span className="text-xl font-bold text-green-700">{price.toFixed(2)}€</span>
-            {hasDiscount && <span className="text-sm text-gray-400 line-through">{Number(product.price).toFixed(2)}€</span>}
+            <span className="text-xl font-bold text-green-700">{formatPrice(price)}</span>
+            {hasDiscount && <span className="text-sm text-gray-400 line-through">{formatPrice(product.price)}</span>}
           </div>
           {!outOfStock && <span className="text-xs text-gray-500">{product.stock} en stock</span>}
         </div>

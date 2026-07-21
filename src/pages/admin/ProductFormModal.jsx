@@ -193,19 +193,19 @@ function ProductFormModal({ product, onClose }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className={labelClass}>Prix d'achat (€)</label>
-            <input type="number" step="0.01" min="0" name="costPrice" value={form.costPrice} onChange={handleChange} className={inputClass} />
+            <label className={labelClass}>Prix d'achat (MRU)</label>
+            <input type="number" step="1" min="0" name="costPrice" value={form.costPrice} onChange={handleChange} className={inputClass} />
           </div>
           <div>
-            <label className={labelClass}>Prix de vente (€)</label>
-            <input type="number" step="0.01" name="price" value={form.price} onChange={handleChange} required className={inputClass} />
+            <label className={labelClass}>Prix de vente (MRU)</label>
+            <input type="number" step="1" name="price" value={form.price} onChange={handleChange} required className={inputClass} />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className={labelClass}>Prix promo</label>
-            <input type="number" step="0.01" name="discountPrice" value={form.discountPrice} onChange={handleChange} className={inputClass} />
+            <label className={labelClass}>Prix promo (MRU)</label>
+            <input type="number" step="1" name="discountPrice" value={form.discountPrice} onChange={handleChange} className={inputClass} />
           </div>
           <div>
             <label className={labelClass}>Stock</label>

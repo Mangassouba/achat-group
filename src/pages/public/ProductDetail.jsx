@@ -5,6 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import { useGetProductQuery } from "../../features/products/productsApiSlice.js";
 import { addItem } from "../../features/cart/cartSlice.js";
 import QuantityStepper from "../../components/ui/QuantityStepper.jsx";
+import { formatPrice } from "../../utils/currency.js";
 
 function ProductDetail() {
   const { slug } = useParams();
@@ -86,8 +87,8 @@ function ProductDetail() {
           <p className="text-gray-600 mb-6 whitespace-pre-line">{product.description}</p>
 
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-3xl font-bold text-green-700">{price.toFixed(2)}€</span>
-            {hasDiscount && <span className="text-gray-400 line-through text-xl">{Number(product.price).toFixed(2)}€</span>}
+            <span className="text-3xl font-bold text-green-700">{formatPrice(price)}</span>
+            {hasDiscount && <span className="text-gray-400 line-through text-xl">{formatPrice(product.price)}</span>}
           </div>
 
           <p className={`mb-6 font-medium ${outOfStock ? "text-red-500" : "text-green-600"}`}>

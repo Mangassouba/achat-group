@@ -16,15 +16,12 @@ import {
 import { useGetOrderStatsQuery } from "../../features/orders/ordersApiSlice.js";
 import { useGetPopularProductsQuery } from "../../features/products/productsApiSlice.js";
 import { selectThemeMode } from "../../features/theme/themeSlice.js";
+import { formatPrice as formatCurrency } from "../../utils/currency.js";
 
 // Validated categorical slots (blue, green, magenta, yellow) — dataviz palette reference, light and dark steps.
 const PIE_COLORS_DARK = ["#3987e5", "#008300", "#d55181", "#c98500"];
 const PIE_COLORS_LIGHT = ["#2a78d6", "#008300", "#e87ba4", "#eda100"];
 const AXIS_COLOR = "#898781"; // "muted" ink — identical on both surfaces per the palette reference
-
-function formatCurrency(value) {
-  return `${Number(value || 0).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}€`;
-}
 
 function KpiCard({ icon: Icon, label, value, className }) {
   return (

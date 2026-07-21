@@ -6,6 +6,7 @@ import { useGetCategoriesQuery } from "../../features/categories/categoriesApiSl
 import ProductCard from "../../components/ui/ProductCard.jsx";
 import ProductCardSkeleton from "../../components/ui/ProductCardSkeleton.jsx";
 import SearchBar from "../../components/ui/SearchBar.jsx";
+import { formatPrice } from "../../utils/currency.js";
 
 const STEPS = [
   {
@@ -151,8 +152,8 @@ function Home() {
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-1 line-clamp-1">{featuredDeal.name}</h3>
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-xl font-bold text-green-700">{Number(featuredDeal.discountPrice).toFixed(2)}€</span>
-                  <span className="text-sm text-gray-400 line-through">{Number(featuredDeal.price).toFixed(2)}€</span>
+                  <span className="text-xl font-bold text-green-700">{formatPrice(featuredDeal.discountPrice)}</span>
+                  <span className="text-sm text-gray-400 line-through">{formatPrice(featuredDeal.price)}</span>
                 </div>
                 <span className="mt-auto flex items-center justify-center gap-1.5 bg-green-700 text-white py-2.5 rounded-lg font-semibold text-sm group-hover:bg-green-800 transition">
                   Découvrir <ArrowRight size={14} />

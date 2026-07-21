@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { formatPrice } from "./currency.js";
 
 export function downloadOrderReceipt(order) {
   const doc = new jsPDF();
@@ -52,15 +53,15 @@ export function downloadOrderReceipt(order) {
     }
     doc.text(item.productName, marginX, y, { maxWidth: 105 });
     doc.text(String(item.quantity), 130, y);
-    doc.text(`${Number(item.unitPrice).toFixed(2)}€`, 150, y);
-    doc.text(`${Number(item.lineTotal).toFixed(2)}€`, 178, y);
+    doc.text(formatPrice(item.unitPrice), 150, y);
+    doc.text(formatPrice(item.lineTotal), 178, y);
   });
 
   y += 6;
   doc.line(marginX, y, 195, y);
   y += 10;
   doc.setFontSize(13);
-  doc.text(`Total : ${Number(order.total).toFixed(2)}€`, 150, y);
+  doc.text(`Total : ${formatPrice(order.total)}`, 150, y);
 
   y += 14;
   doc.setFontSize(9);

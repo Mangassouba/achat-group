@@ -5,6 +5,7 @@ import { useGetCategoriesQuery } from "../../features/categories/categoriesApiSl
 import Pagination from "../../components/ui/Pagination.jsx";
 import SearchBar from "../../components/ui/SearchBar.jsx";
 import ProductFormModal from "./ProductFormModal.jsx";
+import { formatPrice } from "../../utils/currency.js";
 
 const selectClass =
   "bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500";
@@ -133,18 +134,18 @@ function ProductsList() {
                   </td>
                   <td className="p-3 text-gray-500 dark:text-gray-400">{product.category?.name}</td>
                   <td className="p-3 text-gray-700 dark:text-gray-200">
-                    {costPrice != null ? `${costPrice.toFixed(2)}€` : "-"}
+                    {costPrice != null ? formatPrice(costPrice) : "-"}
                   </td>
                   <td className="p-3 text-gray-700 dark:text-gray-200">
-                    {sellPrice.toFixed(2)}€
+                    {formatPrice(sellPrice)}
                     {product.discountPrice != null && (
-                      <span className="text-gray-400 dark:text-gray-500 line-through ml-2">{Number(product.price).toFixed(2)}€</span>
+                      <span className="text-gray-400 dark:text-gray-500 line-through ml-2">{formatPrice(product.price)}</span>
                     )}
                   </td>
                   <td className="p-3">
                     {margin != null ? (
                       <span className={margin >= 0 ? "text-emerald-600 dark:text-emerald-400 font-medium" : "text-red-600 dark:text-red-400 font-medium"}>
-                        {margin.toFixed(2)}€ ({marginPercent.toFixed(0)}%)
+                        {formatPrice(margin)} ({marginPercent.toFixed(0)}%)
                       </span>
                     ) : (
                       <span className="text-gray-400 dark:text-gray-500">-</span>

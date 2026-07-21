@@ -49,7 +49,7 @@ function Catalogue() {
     activeCategory && { key: "category", label: activeCategory.name, clear: () => updateParams({ categoryId: "" }) },
     (minPrice || maxPrice) && {
       key: "price",
-      label: `${minPrice || "0"}€ – ${maxPrice || "∞"}€`,
+      label: `${minPrice || "0"} – ${maxPrice || "∞"} MRU`,
       clear: () => updateParams({ minPrice: "", maxPrice: "" }),
     },
   ].filter(Boolean);

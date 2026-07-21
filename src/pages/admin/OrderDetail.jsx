@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { useGetOrderQuery, useUpdateOrderStatusMutation } from "../../features/orders/ordersApiSlice.js";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
+import { formatPrice } from "../../utils/currency.js";
 
 const STATUSES = ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"];
 
@@ -48,12 +49,12 @@ function OrderDetail() {
               <span>
                 {item.productName} × {item.quantity}
               </span>
-              <span>{Number(item.lineTotal).toFixed(2)}€</span>
+              <span>{formatPrice(item.lineTotal)}</span>
             </div>
           ))}
           <div className="flex justify-between p-3 font-bold text-gray-900 dark:text-white">
             <span>Total</span>
-            <span className="text-emerald-600 dark:text-emerald-400">{Number(order.total).toFixed(2)}€</span>
+            <span className="text-emerald-600 dark:text-emerald-400">{formatPrice(order.total)}</span>
           </div>
         </div>
 

@@ -3,6 +3,7 @@ import { CheckCircle2, Download } from "lucide-react";
 import { useGetOrderQuery } from "../../features/orders/ordersApiSlice.js";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import { downloadOrderReceipt } from "../../utils/generateReceipt.js";
+import { formatPrice } from "../../utils/currency.js";
 
 function OrderConfirmation() {
   const { id } = useParams();
@@ -46,12 +47,12 @@ function OrderConfirmation() {
               <span>
                 {item.productName} × {item.quantity}
               </span>
-              <span>{Number(item.lineTotal).toFixed(2)}€</span>
+              <span>{formatPrice(item.lineTotal)}</span>
             </div>
           ))}
           <div className="flex justify-between p-3 font-bold">
             <span>Total</span>
-            <span className="text-green-700">{Number(order.total).toFixed(2)}€</span>
+            <span className="text-green-700">{formatPrice(order.total)}</span>
           </div>
         </div>
 

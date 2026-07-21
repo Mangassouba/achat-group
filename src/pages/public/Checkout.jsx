@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { selectCartItems, selectCartTotal, clearCart } from "../../features/cart/cartSlice.js";
 import { useCreateOrderMutation } from "../../features/orders/ordersApiSlice.js";
+import { formatPrice } from "../../utils/currency.js";
 
 function Checkout() {
   const dispatch = useDispatch();
@@ -127,13 +128,13 @@ function Checkout() {
                   <span>
                     {item.name} × {item.quantity}
                   </span>
-                  <span>{(item.price * item.quantity).toFixed(2)}€</span>
+                  <span>{formatPrice(item.price * item.quantity)}</span>
                 </li>
               ))}
             </ul>
             <div className="flex justify-between text-xl font-bold border-t pt-4">
               <span>Total</span>
-              <span className="text-green-700">{total.toFixed(2)}€</span>
+              <span className="text-green-700">{formatPrice(total)}</span>
             </div>
           </div>
         </div>

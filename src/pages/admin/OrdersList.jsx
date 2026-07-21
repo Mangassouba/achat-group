@@ -4,6 +4,7 @@ import { useGetAllOrdersQuery } from "../../features/orders/ordersApiSlice.js";
 import StatusBadge from "../../components/ui/StatusBadge.jsx";
 import Pagination from "../../components/ui/Pagination.jsx";
 import SearchBar from "../../components/ui/SearchBar.jsx";
+import { formatPrice } from "../../utils/currency.js";
 
 const STATUSES = ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"];
 
@@ -88,7 +89,7 @@ function OrdersList() {
                 <td className="p-3 font-medium text-gray-900 dark:text-white">{order.orderNumber}</td>
                 <td className="p-3 text-gray-700 dark:text-gray-200">{order.customerName}</td>
                 <td className="p-3 text-gray-500 dark:text-gray-400">{new Date(order.createdAt).toLocaleDateString("fr-FR")}</td>
-                <td className="p-3 text-gray-700 dark:text-gray-200">{Number(order.total).toFixed(2)}€</td>
+                <td className="p-3 text-gray-700 dark:text-gray-200">{formatPrice(order.total)}</td>
                 <td className="p-3">
                   <StatusBadge status={order.status} />
                 </td>

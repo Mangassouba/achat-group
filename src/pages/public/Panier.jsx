@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Trash2 } from "lucide-react";
 import { selectCartItems, selectCartTotal, updateQuantity, removeItem } from "../../features/cart/cartSlice.js";
 import QuantityStepper from "../../components/ui/QuantityStepper.jsx";
+import { formatPrice } from "../../utils/currency.js";
 
 function Panier() {
   const dispatch = useDispatch();
@@ -30,7 +31,7 @@ function Panier() {
                   <img src={item.image} alt={item.name} className="w-24 h-24 object-cover rounded" />
                   <div className="flex-1">
                     <h3 className="font-semibold">{item.name}</h3>
-                    <p className="text-green-700 font-bold">{item.price.toFixed(2)}€</p>
+                    <p className="text-green-700 font-bold">{formatPrice(item.price)}</p>
                     <div className="flex gap-4 mt-2 items-center">
                       <QuantityStepper
                         quantity={item.quantity}
@@ -46,7 +47,7 @@ function Panier() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold">{(item.price * item.quantity).toFixed(2)}€</p>
+                    <p className="font-bold">{formatPrice(item.price * item.quantity)}</p>
                   </div>
                 </div>
               ))}
@@ -57,7 +58,7 @@ function Panier() {
                 <h2 className="text-xl font-bold mb-4">Total</h2>
                 <div className="flex justify-between text-2xl font-bold">
                   <span>Total :</span>
-                  <span className="text-green-700">{total.toFixed(2)}€</span>
+                  <span className="text-green-700">{formatPrice(total)}</span>
                 </div>
                 <button
                   onClick={() => navigate("/commande")}
