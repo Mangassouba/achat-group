@@ -17,6 +17,7 @@ function toFormState(product) {
   return {
     name: product?.name ?? "",
     description: product?.description ?? "",
+    costPrice: product?.costPrice ?? "",
     price: product?.price ?? "",
     discountPrice: product?.discountPrice ?? "",
     stock: product?.stock ?? "",
@@ -50,6 +51,7 @@ function ProductFormModal({ product, onClose }) {
 
     const payload = {
       ...form,
+      costPrice: form.costPrice === "" ? null : Number(form.costPrice),
       price: Number(form.price),
       discountPrice: form.discountPrice === "" ? null : Number(form.discountPrice),
       stock: Number(form.stock),
@@ -95,11 +97,18 @@ function ProductFormModal({ product, onClose }) {
           <textarea name="description" value={form.description} onChange={handleChange} required rows={3} className={inputClass} />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className={labelClass}>Prix (€)</label>
+            <label className={labelClass}>Prix d'achat (€)</label>
+            <input type="number" step="0.01" min="0" name="costPrice" value={form.costPrice} onChange={handleChange} className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass}>Prix de vente (€)</label>
             <input type="number" step="0.01" name="price" value={form.price} onChange={handleChange} required className={inputClass} />
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className={labelClass}>Prix promo</label>
             <input type="number" step="0.01" name="discountPrice" value={form.discountPrice} onChange={handleChange} className={inputClass} />
