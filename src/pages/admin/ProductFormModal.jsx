@@ -1,9 +1,10 @@
-import { useState } from "react";
-import { Trash2, ArrowUpCircle, ArrowDownCircle } from "lucide-react";
+import { useState, useRef } from "react";
+import { Trash2, ArrowUpCircle, ArrowDownCircle, UploadCloud } from "lucide-react";
 import {
   useCreateProductMutation,
   useUpdateProductMutation,
   useAddProductImageMutation,
+  useUploadProductImageMutation,
   useRemoveProductImageMutation,
 } from "../../features/products/productsApiSlice.js";
 import { useGetCategoriesQuery } from "../../features/categories/categoriesApiSlice.js";
@@ -124,12 +125,15 @@ function ProductFormModal({ product, onClose }) {
   const [createProduct, { isLoading: creating }] = useCreateProductMutation();
   const [updateProduct, { isLoading: updating }] = useUpdateProductMutation();
   const [addImage] = useAddProductImageMutation();
+  const [uploadImage, { isLoading: uploadingImage }] = useUploadProductImageMutation();
   const [removeImage] = useRemoveProductImageMutation();
+  const fileInputRef = useRef(null);
 
   const [currentProduct, setCurrentProduct] = useState(product);
   const [form, setForm] = useState(toFormState(product));
   const [newImageUrl, setNewImageUrl] = useState("");
   const [error, setError] = useState("");
+  const [imageError, setImageError] = useState("");
 
   const isEdit = Boolean(currentProduct);
 
@@ -168,9 +172,27 @@ function ProductFormModal({ product, onClose }) {
   async function handleAddImage(e) {
     e.preventDefault();
     if (!newImageUrl || !currentProduct) return;
-    const { image } = await addImage({ productId: currentProduct.id, url: newImageUrl }).unwrap();
-    setCurrentProduct((prev) => ({ ...prev, images: [...(prev.images || []), image] }));
-    setNewImageUrl("");
+    setImageError("");
+    try {
+      const { image } = await addImage({ productId: currentProduct.id, url: newImageUrl }).unwrap();
+      setCurrentProduct((prev) => ({ ...prev, images: [...(prev.images || []), image] }));
+      setNewImageUrl("");
+    } catch (err) {
+      setImageError(err?.data?.message || "Erreur lors de l'ajout de l'image.");
+    }
+  }
+
+  async function handleFileSelected(e) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !currentProduct) return;
+    setImageError("");
+    try {
+      const { image } = await uploadImage({ productId: currentProduct.id, file }).unwrap();
+      setCurrentProduct((prev) => ({ ...prev, images: [...(prev.images || []), image] }));
+    } catch (err) {
+      setImageError(err?.data?.message || "Erreur lors de l'envoi de l'image.");
+    }
   }
 
   async function handleRemoveImage(imageId) {
@@ -284,10 +306,29 @@ function ProductFormModal({ product, onClose }) {
               </div>
             ))}
           </div>
+          {imageError && <p className="text-red-600 dark:text-red-400 text-sm mb-2">{imageError}</p>}
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            onChange={handleFileSelected}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={uploadingImage}
+            className="w-full mb-3 flex items-center justify-center gap-2 border-2 border-dashed border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-300 rounded-lg px-4 py-3 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-60"
+          >
+            <UploadCloud size={18} />
+            {uploadingImage ? "Envoi en cours…" : "Choisir une photo depuis mes fichiers"}
+          </button>
+
           <form onSubmit={handleAddImage} className="flex gap-2">
             <input
               type="url"
-              placeholder="URL de l'image"
+              placeholder="Ou coller une URL d'image"
               value={newImageUrl}
               onChange={(e) => setNewImageUrl(e.target.value)}
               className={`flex-1 ${inputClass}`}

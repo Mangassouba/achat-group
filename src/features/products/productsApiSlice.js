@@ -46,6 +46,14 @@ export const productsApiSlice = apiSlice.injectEndpoints({
       query: ({ productId, ...body }) => ({ url: `/products/${productId}/images`, method: "POST", body }),
       invalidatesTags: (result, error, { productId }) => [{ type: "Product", id: productId }],
     }),
+    uploadProductImage: builder.mutation({
+      query: ({ productId, file }) => {
+        const formData = new FormData();
+        formData.append("image", file);
+        return { url: `/products/${productId}/images/upload`, method: "POST", body: formData };
+      },
+      invalidatesTags: (result, error, { productId }) => [{ type: "Product", id: productId }],
+    }),
     removeProductImage: builder.mutation({
       query: ({ productId, imageId }) => ({ url: `/products/${productId}/images/${imageId}`, method: "DELETE" }),
       invalidatesTags: (result, error, { productId }) => [{ type: "Product", id: productId }],
@@ -62,5 +70,6 @@ export const {
   useUpdateProductMutation,
   useDeleteProductMutation,
   useAddProductImageMutation,
+  useUploadProductImageMutation,
   useRemoveProductImageMutation,
 } = productsApiSlice;
