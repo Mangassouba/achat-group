@@ -42,7 +42,7 @@ function ProductCard({ product }) {
         <img
           src={image}
           alt={product.name}
-          className="w-40 h-40 object-cover transition-transform duration-300 group-hover:scale-105"
+          className="w-full h-32 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
       <div className="p-4 flex flex-col flex-1">

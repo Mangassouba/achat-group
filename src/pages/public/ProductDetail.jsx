@@ -62,7 +62,7 @@ function ProductDetail() {
 
       <div className="flex flex-col lg:flex-row gap-10 bg-white rounded-xl shadow-lg p-6">
         <div className="lg:w-1/2">
-          <div className="rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center h-96">
+          <div className="rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center h-64 sm:h-96">
             <img src={images[activeImage].url} alt={product.name} className="max-h-full object-contain" />
           </div>
           {images.length > 1 && (

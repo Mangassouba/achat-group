@@ -27,27 +27,30 @@ function Panier() {
           <div className="flex flex-col lg:flex-row gap-8">
             <div className="lg:w-2/3">
               {cartItems.map((item) => (
-                <div key={item.id} className="bg-white rounded-lg p-4 mb-4 flex gap-4 items-center">
-                  <img src={item.image} alt={item.name} className="w-24 h-24 object-cover rounded" />
-                  <div className="flex-1">
-                    <h3 className="font-semibold">{item.name}</h3>
-                    <p className="text-green-700 font-bold">{formatPrice(item.price)}</p>
-                    <div className="flex gap-4 mt-2 items-center">
-                      <QuantityStepper
-                        quantity={item.quantity}
-                        max={item.stock}
-                        onChange={(quantity) => dispatch(updateQuantity({ id: item.id, quantity }))}
-                      />
-                      <button
-                        onClick={() => dispatch(removeItem(item.id))}
-                        className="text-red-500 flex items-center gap-1 text-sm hover:underline"
-                      >
-                        <Trash2 size={16} /> Supprimer
-                      </button>
+                <div key={item.id} className="bg-white rounded-lg p-4 mb-4">
+                  <div className="flex gap-4">
+                    <img src={item.image} alt={item.name} className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-semibold truncate">{item.name}</h3>
+                      <p className="text-green-700 font-bold">{formatPrice(item.price)}</p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className="font-bold">{formatPrice(item.price * item.quantity)}</p>
+                  <div className="flex items-center justify-between gap-3 mt-3">
+                    <QuantityStepper
+                      quantity={item.quantity}
+                      max={item.stock}
+                      onChange={(quantity) => dispatch(updateQuantity({ id: item.id, quantity }))}
+                    />
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <span className="font-bold">{formatPrice(item.price * item.quantity)}</span>
+                      <button
+                        onClick={() => dispatch(removeItem(item.id))}
+                        className="text-red-500 hover:bg-red-50 p-1.5 rounded"
+                        aria-label="Supprimer l'article"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}

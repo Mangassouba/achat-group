@@ -30,7 +30,7 @@ function Pagination({ page, totalPages, onPageChange, pageSize, onPageSizeChange
       )}
 
       {totalPages > 1 && (
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
           <button
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1}
