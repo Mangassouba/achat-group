@@ -66,6 +66,7 @@ function DashboardHome() {
   const { data: statsData, isLoading: statsLoading } = useGetOrderStatsQuery();
   const { data: popularData } = useGetPopularProductsQuery(4);
   const [metric, setMetric] = useState("revenue");
+  const [period, setPeriod] = useState("week");
   const isDark = useSelector(selectThemeMode) === "dark";
 
   const chartSurface = isDark ? "#0d0d0f" : "#fcfcfb";
@@ -74,14 +75,23 @@ function DashboardHome() {
 
   const stats = statsData?.stats;
 
-  const chartData = useMemo(
-    () =>
-      stats?.weeklySales.map((day) => ({
-        ...day,
-        label: new Date(day.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }),
-      })) || [],
-    [stats]
-  );
+  const chartData = useMemo(() => {
+    if (period === "month") {
+      return (stats?.monthlySales || []).map((row) => {
+        const [year, month] = row.month.split("-").map(Number);
+        return { ...row, label: new Date(year, month - 1, 1).toLocaleDateString("fr-FR", { month: "short", year: "2-digit" }) };
+      });
+    }
+    if (period === "year") {
+      return (stats?.yearlySales || []).map((row) => ({ ...row, label: row.year }));
+    }
+    return (stats?.weeklySales || []).map((row) => ({
+      ...row,
+      label: new Date(row.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }),
+    }));
+  }, [stats, period]);
+
+  const chartTitle = { week: "Ventes de la semaine", month: "Ventes par mois", year: "Ventes par année" }[period];
 
   const pieData = useMemo(
     () => (popularData?.products || []).map((p) => ({ name: p.name, value: p.salesCount })),
@@ -110,28 +120,50 @@ function DashboardHome() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
-          <h2 className="text-gray-900 dark:text-white font-bold text-lg mb-4">Ventes de la semaine</h2>
-          <div className="flex gap-2 mb-4">
-            <button
-              onClick={() => setMetric("revenue")}
-              className={`px-3 py-1 rounded text-sm font-medium border-b-2 ${
-                metric === "revenue"
-                  ? "text-emerald-600 dark:text-emerald-400 border-emerald-500"
-                  : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
-              }`}
-            >
-              Ventes
-            </button>
-            <button
-              onClick={() => setMetric("orders")}
-              className={`px-3 py-1 rounded text-sm font-medium border-b-2 ${
-                metric === "orders"
-                  ? "text-emerald-600 dark:text-emerald-400 border-emerald-500"
-                  : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
-              }`}
-            >
-              Commandes
-            </button>
+          <h2 className="text-gray-900 dark:text-white font-bold text-lg mb-4">{chartTitle}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex gap-2">
+              <button
+                onClick={() => setMetric("revenue")}
+                className={`px-3 py-1 rounded text-sm font-medium border-b-2 ${
+                  metric === "revenue"
+                    ? "text-emerald-600 dark:text-emerald-400 border-emerald-500"
+                    : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
+                }`}
+              >
+                Ventes
+              </button>
+              <button
+                onClick={() => setMetric("orders")}
+                className={`px-3 py-1 rounded text-sm font-medium border-b-2 ${
+                  metric === "orders"
+                    ? "text-emerald-600 dark:text-emerald-400 border-emerald-500"
+                    : "text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
+                }`}
+              >
+                Commandes
+              </button>
+            </div>
+
+            <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+              {[
+                { key: "week", label: "Semaine" },
+                { key: "month", label: "Mois" },
+                { key: "year", label: "Année" },
+              ].map((opt) => (
+                <button
+                  key={opt.key}
+                  onClick={() => setPeriod(opt.key)}
+                  className={`px-3 py-1 rounded-md text-sm font-medium ${
+                    period === opt.key
+                      ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
+                      : "text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {statsLoading ? (
