@@ -35,8 +35,9 @@ function AppRouter() {
           <Route path="/panier" element={<Panier />} />
           <Route path="/commande" element={<Checkout />} />
           <Route path="/commande/confirmation/:id" element={<OrderConfirmation />} />
-          <Route path="/connexion" element={<Login />} />
         </Route>
+
+        <Route path="/connexion" element={<Login />} />
 
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
