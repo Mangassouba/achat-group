@@ -22,8 +22,14 @@ function Login() {
     try {
       const data = await login(form).unwrap();
       dispatch(setCredentials(data));
+
       const defaultPath = data.user?.role === "LIVREUR" ? "/livreur" : "/admin";
-      navigate(location.state?.from?.pathname || defaultPath, { replace: true });
+      const from = location.state?.from?.pathname;
+      // Only honor the pre-login target if it belongs to this user's own
+      // role space — otherwise a stale redirect (e.g. bounced out of /admin
+      // on logout) can send a livreur into the admin area and back out again.
+      const isOwnRoleSpace = from && (from.startsWith("/admin") || from.startsWith("/livreur")) ? from.startsWith(defaultPath) : true;
+      navigate((isOwnRoleSpace && from) || defaultPath, { replace: true });
     } catch (err) {
       setError(err?.data?.message || "Email ou mot de passe incorrect.");
     }
