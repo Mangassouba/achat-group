@@ -48,13 +48,13 @@ function AdminLayout() {
 
   return (
     <div className={themeMode === "dark" ? "dark" : ""}>
-      <div className="min-h-screen flex bg-gray-50 dark:bg-[#0a0a0b]">
+      <div className="h-screen flex bg-gray-50 dark:bg-[#0a0a0b] overflow-hidden">
         {sidebarOpen && (
           <div className="fixed inset-0 bg-black/50 z-30 lg:hidden" onClick={() => setSidebarOpen(false)} />
         )}
 
         <aside
-          className={`fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-[#0d0d0f] border-r border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white flex flex-col shrink-0 transform transition-transform duration-200 lg:static lg:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-[#0d0d0f] border-r border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white flex flex-col shrink-0 transform transition-transform duration-200 lg:translate-x-0 ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -110,8 +110,8 @@ function AdminLayout() {
           </div>
         </aside>
 
-        <div className="flex-1 flex flex-col min-w-0">
-          <header className="bg-white dark:bg-[#0d0d0f] border-b border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-3 flex items-center gap-4">
+        <div className="flex-1 flex flex-col min-w-0 lg:ml-64">
+          <header className="shrink-0 bg-white dark:bg-[#0d0d0f] border-b border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-3 flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
               className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -138,7 +138,7 @@ function AdminLayout() {
               </Link>
             </div>
           </header>
-          <main className="flex-1 p-4 sm:p-6 overflow-x-hidden">
+          <main className="flex-1 p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
             <Outlet />
           </main>
         </div>
