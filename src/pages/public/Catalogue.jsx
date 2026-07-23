@@ -6,7 +6,6 @@ import { useGetCategoriesQuery } from "../../features/categories/categoriesApiSl
 import ProductCard from "../../components/ui/ProductCard.jsx";
 import ProductCardSkeleton from "../../components/ui/ProductCardSkeleton.jsx";
 import CategoryFilter from "../../components/ui/CategoryFilter.jsx";
-import PriceRangeFilter from "../../components/ui/PriceRangeFilter.jsx";
 import SearchBar from "../../components/ui/SearchBar.jsx";
 import Pagination from "../../components/ui/Pagination.jsx";
 
@@ -16,14 +15,12 @@ function Catalogue() {
 
   const search = searchParams.get("search") || "";
   const categoryId = searchParams.get("categoryId") || "";
-  const minPrice = searchParams.get("minPrice") || "";
-  const maxPrice = searchParams.get("maxPrice") || "";
   const sort = searchParams.get("sort") || "recent";
   const page = Number(searchParams.get("page")) || 1;
 
   const queryParams = useMemo(
-    () => ({ search, categoryId, minPrice, maxPrice, sort, page, limit: 12 }),
-    [search, categoryId, minPrice, maxPrice, sort, page]
+    () => ({ search, categoryId, sort, page, limit: 12 }),
+    [search, categoryId, sort, page]
   );
 
   const { data, isLoading, isFetching } = useGetProductsQuery(queryParams);
@@ -44,14 +41,12 @@ function Catalogue() {
   }
 
   const activeCategory = categoriesData?.categories.find((c) => c.id === categoryId);
+  const categoryNameLower = activeCategory?.name?.toLowerCase() || "";
+  const isGamingCategory = categoryNameLower.includes("gaming") || categoryNameLower.includes("jeux");
+  const gridColsClass = isGamingCategory ? "grid-cols-1 lg:grid-cols-3" : "grid-cols-1 lg:grid-cols-3";
   const activeFilters = [
     search && { key: "search", label: `"${search}"`, clear: () => updateParams({ search: "" }) },
     activeCategory && { key: "category", label: activeCategory.name, clear: () => updateParams({ categoryId: "" }) },
-    (minPrice || maxPrice) && {
-      key: "price",
-      label: `${minPrice || "0"} – ${maxPrice || "∞"} MRU`,
-      clear: () => updateParams({ minPrice: "", maxPrice: "" }),
-    },
   ].filter(Boolean);
 
   return (
@@ -86,11 +81,6 @@ function Catalogue() {
             )}
           </div>
           <CategoryFilter value={categoryId} onChange={(id) => updateParams({ categoryId: id })} />
-          <PriceRangeFilter
-            minPrice={minPrice}
-            maxPrice={maxPrice}
-            onChange={({ minPrice: min, maxPrice: max }) => updateParams({ minPrice: min, maxPrice: max })}
-          />
           <div>
             <h3 className="font-semibold text-sm text-gray-700 mb-2 flex items-center gap-1.5">
               <ArrowUpDown size={14} /> Trier par
@@ -130,7 +120,7 @@ function Catalogue() {
           )}
 
           {isLoading ? (
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className={`grid ${gridColsClass} gap-4 sm:gap-6`}>
               {Array.from({ length: 6 }).map((_, i) => (
                 <ProductCardSkeleton key={i} />
               ))}
@@ -145,7 +135,7 @@ function Catalogue() {
               )}
             </div>
           ) : (
-            <div className={`grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 ${isFetching ? "opacity-60" : ""}`}>
+            <div className={`grid ${gridColsClass} gap-4 sm:gap-6 ${isFetching ? "opacity-60" : ""}`}>
               {data.products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

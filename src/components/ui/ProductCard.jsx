@@ -1,11 +1,14 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ShoppingCart } from "lucide-react";
-import { addItem } from "../../features/cart/cartSlice.js";
+import { addItem, selectCartItems } from "../../features/cart/cartSlice.js";
 import { formatPrice } from "../../utils/currency.js";
 
 function ProductCard({ product }) {
   const dispatch = useDispatch();
+  const cartItems = useSelector(selectCartItems);
+  const [warning, setWarning] = useState("");
   const image = product.images?.[0]?.url || "https://placehold.co/400x400?text=Produit";
   const price = Number(product.discountPrice ?? product.price);
   const hasDiscount = product.discountPrice != null;
@@ -14,6 +17,12 @@ function ProductCard({ product }) {
 
   function handleAddToCart(e) {
     e.preventDefault();
+    const existingQuantity = cartItems.find((item) => item.id === product.id)?.quantity || 0;
+    if (existingQuantity >= product.stock) {
+      setWarning(`Stock insuffisant : ${product.stock} unité${product.stock > 1 ? "s" : ""} disponible${product.stock > 1 ? "s" : ""}`);
+      setTimeout(() => setWarning(""), 2500);
+      return;
+    }
     dispatch(
       addItem({
         id: product.id,
@@ -66,6 +75,7 @@ function ProductCard({ product }) {
         >
           <ShoppingCart size={16} /> Ajouter au panier
         </button>
+        {warning && <p className="text-xs text-red-500 mt-1.5 text-center">{warning}</p>}
       </div>
     </div>
   );
