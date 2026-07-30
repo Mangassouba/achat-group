@@ -38,8 +38,12 @@ function OrderDetail() {
             {order.customerEmail && <p className="text-gray-500 dark:text-gray-400">{order.customerEmail}</p>}
           </div>
           <div>
-            <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-1">Livraison</h3>
-            <p className="text-gray-500 dark:text-gray-400">{order.deliveryAddress}</p>
+            <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-1">
+              {order.fulfillmentMethod === "PICKUP" ? "Retrait" : "Livraison"}
+            </h3>
+            <p className="text-gray-500 dark:text-gray-400">
+              {order.fulfillmentMethod === "PICKUP" ? "Retrait sur place" : order.deliveryAddress}
+            </p>
           </div>
         </div>
 

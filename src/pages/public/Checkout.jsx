@@ -17,12 +17,15 @@ function Checkout() {
     customerName: "",
     customerPhone: "",
     customerEmail: "",
+    fulfillmentMethod: "DELIVERY",
     deliveryAddress: "",
   });
 
   function handleChange(e) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
+
+  const isDelivery = form.fulfillmentMethod === "DELIVERY";
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -31,6 +34,7 @@ function Checkout() {
     try {
       const { order } = await createOrder({
         ...form,
+        deliveryAddress: isDelivery ? form.deliveryAddress : "",
         items: cartItems.map((item) => ({ productId: item.id, quantity: item.quantity })),
       }).unwrap();
 
@@ -96,17 +100,53 @@ function Checkout() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Adresse de livraison</label>
-            <textarea
-              name="deliveryAddress"
-              value={form.deliveryAddress}
-              onChange={handleChange}
-              required
-              minLength={4}
-              rows={3}
-              className="w-full border rounded px-3 py-2"
-            />
+            <label className="block text-sm font-medium text-gray-700 mb-2">Mode de réception</label>
+            <div className="grid grid-cols-2 gap-3">
+              <label
+                className={`flex items-center gap-2 border rounded-lg px-3 py-2 cursor-pointer ${
+                  isDelivery ? "border-green-700 bg-green-50" : "border-gray-300"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="fulfillmentMethod"
+                  value="DELIVERY"
+                  checked={isDelivery}
+                  onChange={handleChange}
+                />
+                <span>Livraison</span>
+              </label>
+              <label
+                className={`flex items-center gap-2 border rounded-lg px-3 py-2 cursor-pointer ${
+                  !isDelivery ? "border-green-700 bg-green-50" : "border-gray-300"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="fulfillmentMethod"
+                  value="PICKUP"
+                  checked={!isDelivery}
+                  onChange={handleChange}
+                />
+                <span>Retrait sur place</span>
+              </label>
+            </div>
           </div>
+
+          {isDelivery && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Adresse de livraison</label>
+              <textarea
+                name="deliveryAddress"
+                value={form.deliveryAddress}
+                onChange={handleChange}
+                required
+                minLength={4}
+                rows={3}
+                className="w-full border rounded px-3 py-2"
+              />
+            </div>
+          )}
 
           {error && <p className="text-red-600 text-sm">{error}</p>}
 

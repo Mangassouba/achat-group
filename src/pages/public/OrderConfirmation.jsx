@@ -56,7 +56,9 @@ function OrderConfirmation() {
           </div>
         </div>
 
-        <p className="text-sm text-gray-500 mt-6">Livraison à : {order.deliveryAddress}</p>
+        <p className="text-sm text-gray-500 mt-6">
+          {order.fulfillmentMethod === "PICKUP" ? "Retrait sur place" : `Livraison à : ${order.deliveryAddress}`}
+        </p>
 
         <button
           onClick={() => downloadOrderReceipt(order)}

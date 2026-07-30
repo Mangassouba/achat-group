@@ -28,7 +28,11 @@ export function downloadOrderReceipt(order) {
     doc.text(`Email : ${order.customerEmail}`, marginX, y);
   }
   y += 6;
-  doc.text(`Adresse de livraison : ${order.deliveryAddress}`, marginX, y);
+  doc.text(
+    order.fulfillmentMethod === "PICKUP" ? "Mode de réception : Retrait sur place" : `Adresse de livraison : ${order.deliveryAddress}`,
+    marginX,
+    y
+  );
 
   y += 10;
   doc.setFontSize(11);
